@@ -140,7 +140,7 @@ function footer() {
 <p><a class="btn btn-wa btn-sm" href="${waLink()}" rel="noopener" target="_blank">WhatsApp ${esc(site.whatsapp_display)}</a></p></div>
 <div><h2>Courses</h2><ul>${courses.map((c) => `<li><a href="/courses/${c.slug}/">${esc(c.nav)}</a></li>`).join('')}</ul></div>
 <div><h2>Online Quran classes in</h2><ul>${countries.map((c) => `<li><a href="/online-quran-classes/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul></div>
-<div><h2>Institute</h2><ul><li><a href="/about/">About Us</a></li><li><a href="/pricing/">Pricing &amp; Packages</a></li><li><a href="/blog/">Blog</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/enroll/">Enroll Now</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>${email}</ul></div>
+<div><h2>Institute</h2><ul><li><a href="/about/">About Us</a></li><li><a href="/our-teaching-method/">How We Teach</a></li><li><a href="/editorial-policy/">Editorial Policy</a></li><li><a href="/pricing/">Pricing &amp; Packages</a></li><li><a href="/blog/">Blog</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/enroll/">Enroll Now</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>${email}</ul></div>
 </div>
 <p class="app-row"><button class="btn btn-o btn-sm" type="button" id="install-app" hidden>Install our app</button><span class="ios-tip" id="ios-tip" hidden>To install on iPhone: tap Share, then &ldquo;Add to Home Screen&rdquo;.</span></p>
 <p class="fine">&copy; ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved. Lessons are taught live online; fees and schedules are confirmed with each family before classes begin.</p>
@@ -165,6 +165,7 @@ const orgNode = () => {
     description: 'Online Quran learning institute offering one-to-one live Quran classes for children and adults worldwide: Noorani Qaida, Quran reading, Tajweed, Hifz, Islamic studies and daily duas.',
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', telephone: '+' + WA, availableLanguage: ['English', 'Urdu', 'Arabic'], url: `https://wa.me/${WA}` }],
     telephone: '+' + WA,
+    publishingPrinciples: abs('/editorial-policy/'),
     knowsAbout: ['Quran recitation', 'Tajweed', 'Noorani Qaida', 'Hifz-ul-Quran (Quran memorisation)', 'Islamic studies', 'Daily duas', 'Online Quran classes'],
     areaServed: countries.map((c) => c.name).map((n) => ({ '@type': 'Country', name: n })),
   };
@@ -324,6 +325,7 @@ ${finalCta(site.default_wa_message)}`;
 
   for (const c of courses) {
     const rel = (c.related || []).map((s) => byCourse[s]).filter(Boolean);
+    const guides = (globalThis.__allPosts ||= loadPosts()).filter((p) => String(p.courses || '').split(',').map((x) => x.trim()).includes(c.slug)).slice(0, 5);
     const sections = c.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}${s.ul ? `<ul>${s.ul.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`).join('');
     const msg = waMsgCourse(c.title);
     const body2 = `${crumbsHtml([['Courses', '/courses/'], [c.title]])}
@@ -339,6 +341,7 @@ ${sections}
 <p>Available for families in ${countries.map((k) => `<a href="/online-quran-classes/${k.slug}/">${esc(k.name)}</a>`).join(', ')}.</p>
 </div>
 <aside class="side"><div class="card"><h3>Ask about ${esc(c.nav)}</h3><p>Tell us the student's age and level. We will suggest a teacher and schedule.</p><a class="btn btn-wa" href="${waLink(msg)}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-o" href="/enroll/?course=${encodeURIComponent(c.title)}">Fill the enquiry form</a></div>
+${guides.length ? `<div class="card"><h3>Guides on this topic</h3><ul class="plain">${guides.map((g) => `<li><a href="/blog/${g.slug}/">${esc(g.title)}</a></li>`).join('')}</ul></div>` : ''}
 <div class="card"><h3>Other courses</h3><ul class="plain">${courses.filter((x) => x.slug !== c.slug).map((x) => `<li><a href="/courses/${x.slug}/">${esc(x.nav)}</a></li>`).join('')}</ul></div></div>
 </aside></div></section>
 ${rel.length ? `<section class="alt"><div class="wrap"><div class="sec-h"><h2>Related courses</h2></div><div class="grid g3">${rel.map(courseCard).join('')}</div></div></section>` : ''}
@@ -568,7 +571,8 @@ ${post.summary ? `<div class="note"><strong>Quick answer:</strong> ${esc(post.su
 ${toc}
 ${post.html}
 ${coursesLinked.length ? `<h2>Related courses</h2><ul>${coursesLinked.map((c) => `<li><a href="/courses/${c.slug}/">${esc(c.title)}</a>: ${esc(c.short)}</li>`).join('')}</ul>` : ''}
-<div class="card author"><p><strong>About this article.</strong> Written by the ${esc(site.name)} editorial team to help parents and students make informed decisions about Quran learning.${reviewer} We aim to keep guidance accurate and practical; for matters of religious ruling, please consult a qualified scholar.</p></div>
+<div class="card author"><p><strong>About this article.</strong> Written by the ${esc(site.name)} editorial team to help parents and students make informed decisions about Quran learning.${reviewer} We aim to keep guidance accurate and practical; for matters of religious ruling, please consult a qualified scholar. Read our <a href="/editorial-policy/">editorial policy</a> and <a href="/our-teaching-method/">how we teach</a>.</p></div>
+<p class="share"><strong>Share:</strong> <a href="https://wa.me/?text=${encodeURIComponent(post.title + ' ' + abs(p))}" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(abs(p))}" target="_blank" rel="noopener">Facebook</a> &middot; <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(abs(p))}&amp;text=${encodeURIComponent(post.title)}" target="_blank" rel="noopener">X</a></p>
 <div class="cta-row"><a class="btn btn-p" href="/enroll/" data-cta="article_enroll">Book Your Trial Class</a><a class="btn btn-wa" href="${waLink(`Assalamu Alaikum, I read "${post.title}" on your website and would like to know more about Quran classes at ${site.name}.`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
 </div></section></article>
 <section class="alt"><div class="wrap"><div class="sec-h"><h2>Related articles</h2></div><div class="grid g3">${related.slice(0, 3).map(postCard).join('')}</div></div></section>`;
@@ -628,6 +632,8 @@ buildFaqs();
 buildEnroll();
 buildContact();
 mdPage({ file: 'about.md', p: '/about/', title: 'About Tarteela Online Quran Institute', desc: 'Learn about Tarteela Online Quran Institute: how we teach Quran online, how teachers are matched, parent communication, progress updates and child privacy.', crumbLabel: 'About Us', pri: 0.8, lead: 'A caring online Quran learning institute for children, adults and families worldwide.', extraAfter: teacherBlock() });
+mdPage({ file: 'our-teaching-method.md', p: '/our-teaching-method/', title: 'How We Teach Quran Online | Tarteela', desc: 'How Tarteela teaches Quran online: a free level assessment, a one-to-one lesson structure, progress updates for parents and a safe, respectful class environment.', crumbLabel: 'How We Teach', pri: 0.7 });
+mdPage({ file: 'editorial-policy.md', p: '/editorial-policy/', title: 'Editorial Policy | Tarteela Online Quran Institute', desc: 'How Tarteela writes, checks and updates its articles, what we do not claim, and how to report an error or ask for a correction.', crumbLabel: 'Editorial Policy', pri: 0.5 });
 mdPage({ file: 'privacy-policy.md', p: '/privacy-policy/', title: 'Privacy Policy | Tarteela Online Quran Institute', desc: 'How Tarteela Online Quran Institute collects, uses and protects personal information, including children\'s data, enquiry forms, WhatsApp and analytics cookies.', crumbLabel: 'Privacy Policy', h1: 'Privacy Policy' });
 mdPage({ file: 'terms-and-conditions.md', p: '/terms-and-conditions/', title: 'Terms and Conditions | Tarteela Online Quran Institute', desc: 'Terms and conditions for online Quran classes at Tarteela Online Quran Institute, covering enrollment, fees, scheduling, conduct and use of this website.', crumbLabel: 'Terms & Conditions', h1: 'Terms and Conditions' });
 const posts = buildBlog();

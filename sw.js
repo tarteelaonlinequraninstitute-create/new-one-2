@@ -1,4 +1,4 @@
-const V='tarteela-a7b6d5f9',CORE=['/offline.html','/assets/main.js?v=e88b36b1','/assets/img/logo-256.webp'];
+const V='tarteela-eaf8b2fb',CORE=['/offline.html','/assets/main.js?v=e88b36b1','/assets/img/logo-256.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname.startsWith('/admin'))return;
