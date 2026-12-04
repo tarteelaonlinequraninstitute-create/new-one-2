@@ -48,3 +48,13 @@ You still need to provide (cannot be invented):
 - Google Ads ID (AW-...) if you run ads
 - Social profile URLs (sameAs) once you have real pages
 - Submit sitemap in Search Console and Bing Webmaster Tools
+
+## Ranking checklist (what only the owner can do)
+1. Google Search Console: add `https://tarteela.online`, verify, submit `https://tarteela.online/sitemap.xml`.
+2. Bing Webmaster Tools: add site (import from Search Console), submit sitemap. Bing also feeds ChatGPT search and other AI tools.
+3. Google Business Profile (if you have a real contact address/service area) and consistent name/phone everywhere.
+4. Keep Facebook and Instagram active and linked (already in schema `sameAs`).
+5. Collect REAL parent reviews and add them in Admin; they unlock review content without fabrication.
+6. Get real backlinks: Islamic directories, local community pages, guest posts. Avoid paid link schemes.
+7. Publish one useful article every week; update old ones.
+8. Check Search Console after 2-4 weeks: Performance > queries, then improve titles/descriptions of pages with impressions but few clicks.
