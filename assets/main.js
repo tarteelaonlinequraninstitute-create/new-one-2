@@ -173,3 +173,15 @@
     document.addEventListener('transitionend', function (e) { if (e.propertyName === 'translate' && e.target.style) e.target.style.transitionDelay = ''; });
   })();
 })();
+
+/* PWA: service worker + install button */
+(function () {
+  try { if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); } catch (e) {}
+  var btn = document.getElementById('install-app'), tip = document.getElementById('ios-tip'), ev = null;
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (standalone) return;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; if (btn) btn.hidden = false; });
+  if (btn) btn.addEventListener('click', function () { if (!ev) return; ev.prompt(); ev.userChoice.finally(function () { ev = null; btn.hidden = true; }); });
+  window.addEventListener('appinstalled', function () { if (btn) btn.hidden = true; });
+  if (tip && /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream) tip.hidden = false;
+})();
