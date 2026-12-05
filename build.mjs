@@ -154,7 +154,6 @@ function footer() {
 <p class="fine">&copy; ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved. Lessons are taught live online; fees and schedules are confirmed with each family before classes begin.</p>
 </div></footer>
 <a class="wa-fab" href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${WA_SVG}</a>
-<div class="mbar"><a class="btn btn-p" href="/enroll/" data-cta="mobile_enroll">Enroll Now</a><a class="btn btn-wa" href="${waLink()}" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="consent" id="consent" role="dialog" aria-label="Cookie preferences"><p><strong>Cookies &amp; analytics.</strong> With your permission we use analytics to understand how visitors find and use this site. No analytics cookies are set unless you accept. <a href="/privacy-policy/">Privacy Policy</a></p><div class="cta-row"><button class="btn btn-p btn-sm" type="button" data-consent="yes">Accept</button><button class="btn btn-o btn-sm" type="button" data-consent="no">Decline</button></div></div>`;
 }
 

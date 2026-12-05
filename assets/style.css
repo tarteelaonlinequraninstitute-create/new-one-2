@@ -166,9 +166,7 @@ details.faq .ans{padding:0 20px 16px;color:var(--mut)}
 body{font-size:16.5px}section{padding:44px 0}
 .g2,.g3,.g4,.steps,.form .row,.ftr .grid{grid-template-columns:1fr}
 .hero{padding:34px 0 44px}
-.wa-fab{display:none}
-.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:95;background:#fff;border-top:1px solid var(--line);padding:8px 12px}
-.mbar .btn{min-height:46px;padding:10px 12px;font-size:.95rem}
+.wa-fab{width:54px;height:54px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.hdr,.wa-fab,.mbar,.consent,.cta{display:none}}
