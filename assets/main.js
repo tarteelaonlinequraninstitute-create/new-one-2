@@ -107,12 +107,13 @@
       // spam protection: honeypot + minimum fill time
       if ($('[name=website]', form).value) return;
       if (!validate()) return;
+      try { var tzEl = $('#f-tz', form); if (tzEl) tzEl.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
       var d = {}; $$('input,select,textarea', form).forEach(function (f) { if (f.name && f.name !== 'website') d[f.name] = (f.value || '').trim(); });
       var lines = ['Assalamu Alaikum, I would like to enquire about online Quran classes at Tarteela Online Quran Institute.', '',
         'Name: ' + d.name, 'WhatsApp: ' + d.whatsapp, 'Course: ' + d.course,
         d.email ? 'Email: ' + d.email : '', d.country ? 'Country: ' + d.country : '', d.age ? 'Student age: ' + d.age : '',
         d.students && d.students !== '1' ? 'Number of students: ' + d.students : '', d.gender ? 'Teacher preference: ' + d.gender : '',
-        d.timing ? 'Preferred timings: ' + d.timing : '', d.message ? 'Message: ' + d.message : ''].filter(function (l, i) { return l !== '' || i === 1; });
+        d.timing ? 'Preferred timings: ' + d.timing : '', d.tz ? 'My time zone: ' + d.tz : '', d.message ? 'Message: ' + d.message : ''].filter(function (l, i) { return l !== '' || i === 1; });
       var waUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
       var ok = $('#form-ok'), link = $('#form-wa'), btn = $('button[type=submit]', form);
       link.href = waUrl;

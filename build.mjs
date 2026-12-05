@@ -148,7 +148,7 @@ function footer() {
 <p><a class="btn btn-wa btn-sm" href="${waLink()}" rel="noopener" target="_blank">WhatsApp ${esc(site.whatsapp_display)}</a></p></div>
 <div><h2>Courses</h2><ul>${courses.map((c) => `<li><a href="/courses/${c.slug}/">${esc(c.nav)}</a></li>`).join('')}</ul></div>
 <div><h2>Online Quran classes in</h2><ul>${countries.map((c) => `<li><a href="/online-quran-classes/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul></div>
-<div><h2>Institute</h2><ul><li><a href="/about/">About Us</a></li><li><a href="/our-teaching-method/">How We Teach</a></li><li><a href="/editorial-policy/">Editorial Policy</a></li><li><a href="/pricing/">Pricing &amp; Packages</a></li><li><a href="/blog/">Blog</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/enroll/">Enroll Now</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>${email}</ul></div>
+<div><h2>Institute</h2><ul><li><a href="/about/">About Us</a></li><li><a href="/how-it-works/">How It Works</a></li><li><a href="/compare/">Compare Options</a></li><li><a href="/safeguarding/">Child Safety</a></li><li><a href="/editorial-policy/">Editorial Policy</a></li><li><a href="/pricing/">Pricing &amp; Packages</a></li><li><a href="/blog/">Blog</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/enroll/">Enroll Now</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>${email}</ul></div>
 </div>
 <p class="app-row"><button class="btn btn-o btn-sm" type="button" id="install-app" hidden>Install our app</button><span class="ios-tip" id="ios-tip" hidden>To install on iPhone: tap Share, then &ldquo;Add to Home Screen&rdquo;.</span></p>
 <p class="fine">&copy; ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved. Lessons are taught live online; fees and schedules are confirmed with each family before classes begin.</p>
@@ -210,7 +210,7 @@ ${a.gtm ? `<!-- Google Tag Manager ${esc(a.gtm)} (consent mode: denied until vis
 <meta name="author" content="${esc(site.name)}"><meta name="format-detection" content="telephone=no">
 <meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
 <meta name="theme-color" content="#0b6b4d">
-<meta property="og:type" content="${ogType}"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(site.name)}"><meta property="og:locale" content="en_US">
+<meta property="og:type" content="${ogType}"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(site.name)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(site.name)}">
 ${extraMeta}${verify}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -308,6 +308,8 @@ ${testimonials.length ? `<section class="alt"><div class="wrap"><div class="sec-
 <section class="${testimonials.length ? '' : 'alt'}"><div class="wrap"><div class="sec-h"><h2>Simple monthly plans</h2></div>${pr.plans}${pr.note}</div></section>
 
 <section class="${testimonials.length ? 'alt' : ''}"><div class="wrap narrow"><div class="sec-h"><h2>Common questions</h2></div>${faqItems(faqs.slice(0, 4))}<p class="center"><a href="/faqs/">More questions &rarr;</a></p></div></section>
+
+<section class="alt"><div class="wrap narrow center"><blockquote class="hadith"><p>&ldquo;The best among you are those who learn the Quran and teach it.&rdquo;</p><footer>Sahih al-Bukhari 5027</footer></blockquote></div></section>
 
 ${finalCta(site.default_wa_message)}`;
   emit('/', layout({
@@ -449,6 +451,7 @@ function enrollForm() {
 <div class="fld"><label for="f-gender">Preferred teacher</label><select id="f-gender" name="gender"><option value="">No preference</option><option>Female teacher</option><option>Male teacher</option></select></div></div>
 <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"><span class="err">Please enter a valid email.</span></div>
 <div class="fld"><label for="f-timing">Preferred class time</label><input id="f-timing" name="timing" type="text" placeholder="e.g. weekdays 5-7 pm" maxlength="120"></div>
+<input type="hidden" name="tz" id="f-tz" value="">
 <div class="fld"><label for="f-msg">Message</label><textarea id="f-msg" name="message" maxlength="800"></textarea></div>
 </details>
 <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -579,7 +582,7 @@ ${post.summary ? `<div class="note"><strong>Quick answer:</strong> ${esc(post.su
 ${toc}
 ${post.html}
 ${coursesLinked.length ? `<h2>Related courses</h2><ul>${coursesLinked.map((c) => `<li><a href="/courses/${c.slug}/">${esc(c.title)}</a>: ${esc(c.short)}</li>`).join('')}</ul>` : ''}
-<div class="card author"><p><strong>About this article.</strong> Written by the ${esc(site.name)} editorial team to help parents and students make informed decisions about Quran learning.${reviewer} We aim to keep guidance accurate and practical; for matters of religious ruling, please consult a qualified scholar. Read our <a href="/editorial-policy/">editorial policy</a> and <a href="/our-teaching-method/">how we teach</a>.</p></div>
+<div class="card author"><p><strong>About this article.</strong> Written by the ${esc(site.name)} editorial team to help parents and students make informed decisions about Quran learning.${reviewer} We aim to keep guidance accurate and practical; for matters of religious ruling, please consult a qualified scholar. Read our <a href="/editorial-policy/">editorial policy</a> and <a href="/how-it-works/">how we teach</a>.</p></div>
 <p class="share"><strong>Share:</strong> <a href="https://wa.me/?text=${encodeURIComponent(post.title + ' ' + abs(p))}" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(abs(p))}" target="_blank" rel="noopener">Facebook</a> &middot; <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(abs(p))}&amp;text=${encodeURIComponent(post.title)}" target="_blank" rel="noopener">X</a></p>
 <div class="cta-row"><a class="btn btn-p" href="/enroll/" data-cta="article_enroll">Book Your Trial Class</a><a class="btn btn-wa" href="${waLink(`Assalamu Alaikum, I read "${post.title}" on your website and would like to know more about Quran classes at ${site.name}.`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
 </div></section></article>
@@ -641,8 +644,11 @@ buildFaqs();
 buildEnroll();
 buildContact();
 mdPage({ file: 'about.md', p: '/about/', title: 'About Tarteela Online Quran Institute', desc: 'Learn about Tarteela Online Quran Institute: how we teach Quran online, how teachers are matched, parent communication, progress updates and child privacy.', crumbLabel: 'About Us', pri: 0.8, lead: 'A caring online Quran learning institute for children, adults and families worldwide.', extraAfter: teacherBlock() });
-mdPage({ file: 'our-teaching-method.md', p: '/our-teaching-method/', title: 'How We Teach Quran Online | Tarteela', desc: 'How Tarteela teaches Quran online: a free level assessment, a one-to-one lesson structure, progress updates for parents and a safe, respectful class environment.', crumbLabel: 'How We Teach', pri: 0.7 });
-mdPage({ file: 'editorial-policy.md', p: '/editorial-policy/', title: 'Editorial Policy | Tarteela Online Quran Institute', desc: 'How Tarteela writes, checks and updates its articles, what we do not claim, and how to report an error or ask for a correction.', crumbLabel: 'Editorial Policy', pri: 0.5 });
+mdPage({ file: 'how-it-works.md', h1: 'How It Works', p: '/how-it-works/', title: 'How It Works | Online Quran Classes at Tarteela', desc: 'How Tarteela teaches Quran online: a free level assessment, a one-to-one lesson structure, progress updates for parents and a safe, respectful class environment.', crumbLabel: 'How It Works', pri: 0.7 });
+mdPage({ file: 'editorial-policy.md', h1: 'Editorial Policy', p: '/editorial-policy/', title: 'Editorial Policy | Tarteela Online Quran Institute', desc: 'How Tarteela writes, checks and updates its articles, what we do not claim, and how to report an error or ask for a correction.', crumbLabel: 'Editorial Policy', pri: 0.5 });
+mdPage({ file: 'compare.md', h1: 'Compare Your Options', p: '/compare/', title: 'One-to-One Online Quran Classes vs Group, Madrasa and Apps', desc: 'Compare one-to-one online Quran classes with group classes, local madrasas and apps or recorded videos on attention, Tajweed correction, flexibility and cost.', crumbLabel: 'Compare Options', pri: 0.7 });
+mdPage({ file: 'safeguarding.md', h1: 'Child Safety and Safeguarding', p: '/safeguarding/', title: 'Child Safety and Safeguarding | Tarteela', desc: 'How Tarteela keeps online Quran classes safe for children: one-to-one live lessons, parent presence, no recording without consent, and how to raise a concern.', crumbLabel: 'Safeguarding', pri: 0.6 });
+mdPage({ file: 'cookies.md', h1: 'Cookie Policy', p: '/cookies/', title: 'Cookie Policy | Tarteela Online Quran Institute', desc: 'How Tarteela Online Quran Institute uses cookies and local storage, what analytics are used only after you accept, and how to change your choice.', crumbLabel: 'Cookie Policy', pri: 0.3 });
 mdPage({ file: 'privacy-policy.md', p: '/privacy-policy/', title: 'Privacy Policy | Tarteela Online Quran Institute', desc: 'How Tarteela Online Quran Institute collects, uses and protects personal information, including children\'s data, enquiry forms, WhatsApp and analytics cookies.', crumbLabel: 'Privacy Policy', h1: 'Privacy Policy' });
 mdPage({ file: 'terms-and-conditions.md', p: '/terms-and-conditions/', title: 'Terms and Conditions | Tarteela Online Quran Institute', desc: 'Terms and conditions for online Quran classes at Tarteela Online Quran Institute, covering enrollment, fees, scheduling, conduct and use of this website.', crumbLabel: 'Terms & Conditions', h1: 'Terms and Conditions' });
 const posts = buildBlog();

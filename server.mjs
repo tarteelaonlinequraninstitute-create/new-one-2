@@ -99,7 +99,7 @@ function validateEnquiry(d) {
   const e = {
     name: clean(d.name, 80), whatsapp: clean(d.whatsapp, 24), email: clean(d.email, 120), country: clean(d.country, 60),
     age: Number(d.age), students: Number(d.students), course: clean(d.course, 80), gender: clean(d.gender, 30),
-    timing: clean(d.timing, 120), message: clean(d.message, 800),
+    timing: clean(d.timing, 120), tz: clean(d.tz, 60).replace(/[^A-Za-z0-9_\/+\-]/g, ''), message: clean(d.message, 800),
   };
   const errors = [];
   if (!e.name) errors.push('name');

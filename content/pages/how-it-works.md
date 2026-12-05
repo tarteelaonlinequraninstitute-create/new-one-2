@@ -1,6 +1,6 @@
 ---
-title: How We Teach Quran Online | Tarteela
-description: How Tarteela teaches Quran online: a free level assessment, a one-to-one lesson structure, progress updates for parents and a safe, respectful class environment.
+title: How It Works | Online Quran Classes at Tarteela
+description: How online Quran classes work at Tarteela: a free level assessment, a one-to-one lesson structure, progress updates for parents and a safe, respectful class environment.
 updated: 2026-12-04
 ---
 
