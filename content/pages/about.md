@@ -6,6 +6,8 @@ updated: 2026-11-27
 
 ## Who we are
 
+Tarteela Online Quran Institute (also known as Tarteela, Tarteela Quran or Tarteela Online Quran) is reached at **tarteela.online**.
+
 **Tarteela Online Quran Institute** is an online Quran learning institute that teaches children, adults and families through live one-to-one video classes. We offer Noorani Qaida, Quran reading, Quran with Tajweed, Hifz-ul-Quran, Islamic studies and daily duas, with class times arranged in the student's own time zone.
 
 Our name comes from the Quranic command *tartil*, to recite the Quran slowly, clearly and with measured rhythm (Quran 73:4). That is the spirit of our teaching: unhurried, careful and caring.

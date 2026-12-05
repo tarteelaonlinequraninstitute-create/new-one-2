@@ -72,3 +72,8 @@ You still need to provide (cannot be invented):
 - Question keywords: /blog/how-to-learn-quran-online-from-home/, how-long-does-it-take-to-learn-quran, best-age-to-start-quran-classes, can-children-learn-quran-online, how-do-online-quran-classes-work, how-to-find-an-online-quran-teacher
 - Not added without facts: "free trial" (needs owner's real trial policy).
 - Note: the <meta keywords> tag is ignored by Google/Bing, so it is not used.
+
+## Brand-name ranking (Tarteela)
+- Home title starts with the brand; Organization `alternateName` lists Tarteela / Tarteela Quran / Tarteela Online Quran / Tarteela Institute; WebSite alternateName; About and FAQ answer "What is Tarteela Online Quran Institute?".
+- Keep the same name, phone, email and links on Facebook, Instagram, YouTube, LinkedIn and Google Business Profile. Use "Tarteela Online Quran Institute" as the profile name everywhere.
+- Note: "Tarteel" (without the final a) is a different, well-known app. Google may suggest it for the query "tarteela"; build the exact brand through profiles, reviews and backlinks.

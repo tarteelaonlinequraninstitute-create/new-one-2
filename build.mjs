@@ -166,7 +166,7 @@ function crumbsHtml(trail) {
 const orgNode = () => {
   const n = {
     '@type': ['EducationalOrganization', 'Organization'], '@id': abs('/#organization'),
-    name: site.name, alternateName: site.short_name, url: abs('/'), slogan: site.tagline,
+    name: site.name, alternateName: ['Tarteela', 'Tarteela Quran', 'Tarteela Online Quran', 'Tarteela Institute', 'Tarteela Online Quran Academy'], url: abs('/'), slogan: site.tagline,
     logo: { '@type': 'ImageObject', url: abs('/assets/img/logo.png'), width: 510, height: 510 },
     image: abs('/assets/img/og-default.png'),
     description: 'Online Quran learning institute offering one-to-one live Quran classes for children and adults worldwide: Noorani Qaida, Quran reading, Tajweed, Hifz, Islamic studies and daily duas.',
@@ -190,7 +190,7 @@ function layout({ title, desc, path: p, body, crumbs = [], schema = [], type = '
   const trail = crumbs.length ? [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, ...crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: c[0], item: abs(c[1] || p) }))] : null;
   const graph = [
     orgNode(),
-    { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, publisher: { '@id': abs('/#organization') }, inLanguage: 'en' },
+    { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, alternateName: 'Tarteela', publisher: { '@id': abs('/#organization') }, inLanguage: 'en' },
     { '@type': type, '@id': url + '#webpage', url, name: title, description: desc, isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#organization') }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), ...(trail ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}) },
     ...(trail ? [{ '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: trail }] : []),
     ...schema,
@@ -273,7 +273,7 @@ function buildHome() {
   const body = `
 <section class="hero pat"><div class="wrap">
 <div>
-<span class="eyebrow">Online Quran Institute</span>
+<span class="eyebrow">Tarteela Online Quran Institute</span>
 <h1>Learn the Holy Quran Online with Qualified Teachers</h1>
 <p class="lead">Personalized Quran learning for children and adults with qualified teachers, flexible schedules and one-to-one live classes from anywhere in the world.</p>
 ${ctaRow(site.default_wa_message)}
@@ -323,8 +323,8 @@ ${testimonials.length ? `<section class="alt"><div class="wrap"><div class="sec-
 
 ${finalCta(site.default_wa_message)}`;
   emit('/', layout({
-    title: 'Online Quran Academy | Live One-to-One Quran Classes',
-    desc: 'Online Quran academy and Islamic institute: one-to-one live classes for kids and adults in Noorani Qaida, Tajweed, Hifz and Islamic studies. Book a trial enquiry.',
+    title: 'Tarteela Online Quran Institute | Online Quran Classes',
+    desc: 'Tarteela Online Quran Institute: online Quran academy with one-to-one live classes for kids and adults in Noorani Qaida, Tajweed, Hifz and Islamic studies.',
     path: '/', body,
     schema: [{ '@type': 'ItemList', name: 'Courses', itemListElement: courses.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/courses/${c.slug}/`), name: c.title })) }],
   }), { pri: 1.0, freq: 'weekly' });
