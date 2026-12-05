@@ -21,8 +21,9 @@
   function loadScript(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
   function loadAnalytics() {
     if (GTM) {
-      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-      loadScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM));
+      /* GTM is already loaded in <head> (assets/gtm.js) with consent denied; grant it now */
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
     } else if (GA) {
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
@@ -48,6 +49,7 @@
         try { localStorage.setItem('tq_consent', v); } catch (e) {}
         banner.classList.remove('show');
         if (v === 'yes') loadAnalytics();
+        else if (GTM && window.gtag) window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
       });
     });
   }

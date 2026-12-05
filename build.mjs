@@ -115,6 +115,14 @@ function frontMatter(raw) {
 const pages = []; // for sitemap
 const warnings = [];
 const cssHash = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets/style.css'))).digest('hex').slice(0, 8);
+const GTM_ID = ((JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8')).analytics || {}).gtm || '').replace(/[^A-Za-z0-9-]/g, '');
+const GTM_JS = GTM_ID ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+try{if(localStorage.getItem('tq_consent')==='yes')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'})}catch(e){}
+gtag('set','ads_data_redaction',true);
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','${GTM_ID}');
+` : '';
+const gtmHash = crypto.createHash('md5').update(GTM_JS).digest('hex').slice(0, 8);
 const jsHash = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets/main.js'))).digest('hex').slice(0, 8);
 
 const NAV = [['/', 'Home'], ['/courses/', 'Courses'], ['/pricing/', 'Pricing'], ['/about/', 'About'], ['/contact/', 'Contact']];
@@ -196,7 +204,7 @@ function layout({ title, desc, path: p, body, crumbs = [], schema = [], type = '
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${url}">
+${a.gtm ? `<!-- Google Tag Manager ${esc(a.gtm)} (consent mode: denied until visitor accepts) --><script src="/assets/gtm.js?v=${gtmHash}"></script>\n` : ''}<link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)} Blog" href="${abs('/feed.xml')}">
 <meta name="author" content="${esc(site.name)}"><meta name="format-detection" content="telephone=no">
@@ -210,7 +218,7 @@ ${extraMeta}${verify}
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v=${cssHash}">
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
-</head><body>
+</head><body>${a.gtm ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${esc(a.gtm)}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ''}
 ${header(cur || p)}
 <main id="main">
 ${body}
@@ -599,6 +607,7 @@ function buildFiles(posts) {
   const train = site.block_ai_training ? ['GPTBot', 'Google-Extended', 'CCBot', 'ClaudeBot'] : [];
   fs.writeFileSync(path.join(DIST, 'robots.txt'), `# ${site.name}\n# Search and AI-search crawlers are explicitly welcome on public pages.\n${ai.map((a) => `User-agent: ${a}\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n`).join('\n')}\n${train.map((a) => `User-agent: ${a}\nDisallow: /\n`).join('\n')}${train.length ? '\n' : ''}User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${abs('/sitemap.xml')}\n`);
   // (blog feed is written below)
+  if (GTM_JS) fs.writeFileSync(path.join(DIST, 'assets/gtm.js'), GTM_JS);
   fs.writeFileSync(path.join(DIST, 'site.webmanifest'), JSON.stringify({ id: '/', name: site.name, short_name: site.short_name || 'Tarteela', description: 'Live one-to-one online Quran classes: Noorani Qaida, Tajweed, Hifz and Islamic studies.', lang: 'en', dir: 'ltr', start_url: '/?source=pwa', scope: '/', display: 'standalone', orientation: 'portrait', background_color: '#ffffff', theme_color: '#0b6b4d', categories: ['education', 'books'], icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/img/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }], shortcuts: [{ name: 'Enroll now', url: '/enroll/' }, { name: 'Courses', url: '/courses/' }, { name: 'Pricing', url: '/pricing/' }] }));
   const swVer = crypto.createHash('md5').update(JSON.stringify([jsHash, fs.readFileSync(path.join(ROOT, 'assets/style.css'), 'utf8').length, posts.length])).digest('hex').slice(0, 8);
   fs.writeFileSync(path.join(DIST, 'sw.js'), `const V='tarteela-${swVer}',CORE=['/offline.html','/assets/main.js?v=${jsHash}','/assets/img/logo-256.webp'];
