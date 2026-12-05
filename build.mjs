@@ -299,6 +299,17 @@ ${site.hero_image ? `<img src="${esc(site.hero_image)}" width="560" height="420"
 <div class="grid g3">${main6.map(courseCard).join('')}</div>
 <p class="center"><a class="btn btn-o" href="/courses/">See all 9 courses</a></p></div></section>
 
+<section class="alt"><div class="wrap"><div class="sec-h"><h2>Find the right online Quran class</h2><p>Tarteela is an online Quran academy and online Islamic institute. Choose the class that matches who is learning.</p></div>
+<div class="grid g3">
+<article class="card"><h3><a href="/courses/quran-classes-for-kids/">Online Quran classes for kids</a></h3><p>Quran classes for children with a patient Quran teacher for kids online, Noorani Qaida and gentle Tajweed.</p></article>
+<article class="card"><h3><a href="/courses/quran-classes-for-adults/">Quran classes for adults</a></h3><p>Learn Quran online for beginners with a private Quran tutor online, at times that suit work and family.</p></article>
+<article class="card"><h3><a href="/courses/female-quran-teachers/">Female Quran teacher online</a></h3><p>Online Quran classes with a female teacher for girls, sisters and women.</p></article>
+<article class="card"><h3><a href="/courses/quran-with-tajweed/">Learn Quran with Tajweed online</a></h3><p>Tajweed classes online and Quran recitation lessons with live correction.</p></article>
+<article class="card"><h3><a href="/courses/hifz-ul-quran-program/">Online Hifz classes</a></h3><p>Quran memorization classes online with a teacher, daily revision and parent updates.</p></article>
+<article class="card"><h3><a href="/courses/noorani-qaida-classes/">Noorani Qaida online</a></h3><p>Learn Arabic letters and basic Quran reading step by step for kids and beginners.</p></article>
+</div>
+<p class="center">Prefer your country? See online Quran classes in ${countries.map((c) => `<a href="/online-quran-classes/${c.slug}/">${esc(c.name)}</a>`).join(', ')}. Not sure where to start? Read <a href="/blog/how-to-learn-quran-online-from-home/">how to learn Quran online from home</a>, <a href="/blog/how-do-online-quran-classes-work/">how online Quran classes work</a> or <a href="/blog/how-much-do-online-quran-classes-cost/">what online Quran classes cost</a>.</p></div></section>
+
 <section><div class="wrap"><div class="sec-h"><h2>How it works</h2></div>
 <ol class="steps"><li><b>Send an enquiry</b>Form or WhatsApp.</li><li><b>Tell us your needs</b>Age, level and goals.</li><li><b>Pick teacher and time</b>We suggest a schedule.</li><li><b>Start learning</b>Live one-to-one lessons.</li><li><b>Get updates</b>Regular progress news.</li></ol></div></section>
 
@@ -415,8 +426,8 @@ ${ctaRow(site.default_wa_message, 'Ask about fees on WhatsApp', ['Enquire Now', 
 <h2>Fee questions</h2>${faqItems(feeFaqs)}</div></section>
 ${finalCta(site.default_wa_message)}`;
   emit('/pricing/', layout({
-    title: 'Online Quran Class Fees & Packages | Tarteela',
-    desc: 'Simple monthly Quran class plans from $30, with regional guides for Kuwait and Oman. One-to-one live lessons; exact fees confirmed on WhatsApp.',
+    title: 'Online Quran Classes Fees | Monthly Plans | Tarteela',
+    desc: 'Affordable online Quran classes: monthly Quran academy plans from $30, with guides for Kuwait and Oman. One-to-one lessons; fees confirmed on WhatsApp.',
     path: '/pricing/', body, crumbs: [['Pricing & Packages', '/pricing/']],
     schema: [{ '@type': 'Service', '@id': abs('/pricing/') + '#service', name: 'Online Quran classes', provider: SEARCH_ORG, serviceType: 'Online Quran education', areaServed: countries.map((c) => ({ '@type': 'Country', name: c.name })), hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Monthly plans', itemListElement: pricing.plans.filter((p) => /\d/.test(p.price)).map((p) => ({ '@type': 'Offer', name: p.name + ' plan', description: [p.classes, p.duration].filter(Boolean).join(', ') || undefined, priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price.replace(/[^0-9.]/g, ''), priceCurrency: /\$/.test(p.price) ? 'USD' : undefined, unitText: 'MONTH' } })) } }],
   }), { pri: 0.8 });
@@ -432,8 +443,8 @@ function buildFaqs() {
 ${finalCta(site.default_wa_message)}`;
   const schema = site.faq_schema ? [{ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
   emit('/faqs/', layout({
-    title: 'Online Quran Classes FAQs for Parents | Tarteela',
-    desc: 'Answers to common questions about online Quran classes: trial classes, teachers, timings, fees, progress updates, child privacy and how to enrol.',
+    title: 'Online Quran Classes FAQs | How It Works | Tarteela',
+    desc: 'Answers on how online Quran classes work: learning Quran online, Tajweed, Hifz, Noorani Qaida, kids, adults, female teachers, timings and fees.',
     path: '/faqs/', body, crumbs: [['FAQs', '/faqs/']], schema,
   }), { pri: 0.7 });
 }

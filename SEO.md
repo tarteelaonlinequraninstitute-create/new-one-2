@@ -58,3 +58,17 @@ You still need to provide (cannot be invented):
 6. Get real backlinks: Islamic directories, local community pages, guest posts. Avoid paid link schemes.
 7. Publish one useful article every week; update old ones.
 8. Check Search Console after 2-4 weeks: Performance > queries, then improve titles/descriptions of pages with impressions but few clicks.
+
+## Keyword map (added Dec 2026)
+- Home: online Quran academy / classes / learn Quran online, plus "Find the right online Quran class" section linking each audience.
+- Kids pages: /courses/quran-classes-for-kids/ (kids, children, Quran teacher for kids online)
+- Adults: /courses/quran-classes-for-adults/ (adults, beginners, Quran tutor online)
+- Female teacher: /courses/female-quran-teachers/
+- Tajweed: /courses/quran-with-tajweed/ + /blog/how-to-learn-tajweed-online/
+- Hifz: /courses/hifz-ul-quran-program/ + /blog/how-to-memorize-the-holy-quran/
+- Noorani Qaida: /courses/noorani-qaida-classes/ + FAQ "What is Noorani Qaida?"
+- Fees: /pricing/ + /blog/how-much-do-online-quran-classes-cost/
+- Countries: /online-quran-classes/<country>/ for 11 countries
+- Question keywords: /blog/how-to-learn-quran-online-from-home/, how-long-does-it-take-to-learn-quran, best-age-to-start-quran-classes, can-children-learn-quran-online, how-do-online-quran-classes-work, how-to-find-an-online-quran-teacher
+- Not added without facts: "free trial" (needs owner's real trial policy).
+- Note: the <meta keywords> tag is ignored by Google/Bing, so it is not used.
