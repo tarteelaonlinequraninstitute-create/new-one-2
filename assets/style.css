@@ -290,3 +290,4 @@ h3{font-size:1.15rem}
 .kalima{margin:0 0 22px;padding:26px}.kalima h2{margin:0 0 6px;font-size:1.35rem}.kalima h2 small{font-weight:400;color:var(--mut);font-size:.9em}
 .kal-ar{font-size:1.7rem;text-align:center;margin:18px 0}.kal-tr{font-size:.98rem}.kal-en{color:var(--mut);margin:0}
 @media print{.kalima{break-inside:avoid;box-shadow:none}}
+.follow{margin:14px 0 0;font-size:.95rem}.follow a{font-weight:600}
