@@ -34,7 +34,7 @@ for (const f of htmlFiles) {
   if (!title) fail(`${name}: missing <title>`); else { if (title.length > 66) warn(`${name}: title ${title.length} chars`); (titles.get(title) || titles.set(title, []).get(title)).push(name); }
   if (!desc) fail(`${name}: missing meta description`); else { if (desc.length < 70 || desc.length > 170) warn(`${name}: description ${desc.length} chars`); (descs.get(desc) || descs.set(desc, []).get(desc)).push(name); }
   if (!canon) fail(`${name}: missing canonical`);
-  else if (u !== '/404.html' && u !== '/offline.html' && !canon.endsWith(u === '/' ? '/' : u)) fail(`${name}: canonical mismatch ${canon}`);
+  else if (u !== '/404.html' && u !== '/offline.html' && !u.startsWith('/s/') && !canon.endsWith(u === '/' ? '/' : u)) fail(`${name}: canonical mismatch ${canon}`);
   if (!/<html lang="en"/.test(html)) fail(`${name}: missing lang`);
   if (!/name="viewport"/.test(html)) fail(`${name}: missing viewport`);
   if (!/property="og:title"/.test(html) || !/property="og:image"/.test(html) || !/name="twitter:card"/.test(html)) fail(`${name}: missing Open Graph / Twitter tags`);
@@ -52,7 +52,7 @@ for (const f of htmlFiles) {
       const j = JSON.parse(m[1]); schemaCount++;
       const types = (j['@graph'] || [j]).flatMap((n) => [].concat(n['@type']));
       if (!types.includes('EducationalOrganization') || !types.includes('WebSite') || !types.some((t) => /Page$/.test(t))) fail(`${name}: JSON-LD missing core types`);
-      if (u !== '/' && u !== '/404.html' && u !== '/offline.html' && !types.includes('BreadcrumbList')) fail(`${name}: no BreadcrumbList`);
+      if (u !== '/' && u !== '/404.html' && u !== '/offline.html' && !u.startsWith('/s/') && !types.includes('BreadcrumbList')) fail(`${name}: no BreadcrumbList`);
       if (u.startsWith('/blog/') && u.split('/').filter(Boolean).length === 2 && !types.includes('BlogPosting')) fail(`${name}: no BlogPosting`);
       if (/^\/courses\/[^/]+\/$/.test(u) && !types.includes('Course')) fail(`${name}: no Course schema`);
       if (types.includes('FAQPage')) { const q = (j['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity || []).length; if (!q) fail(`${name}: empty FAQPage`); }

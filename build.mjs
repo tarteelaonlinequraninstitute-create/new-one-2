@@ -207,7 +207,7 @@ ${a.gtm ? `<!-- Google Tag Manager ${esc(a.gtm)} (consent mode: denied until vis
 <link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)} Blog" href="${abs('/feed.xml')}">
 <meta name="author" content="${esc(site.name)}"><meta name="format-detection" content="telephone=no">
-<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
+<meta name="robots" content="${noindex === 'strict' ? 'noindex,nofollow,noarchive,nosnippet,noimageindex' : noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
 <meta name="theme-color" content="#0b6b4d">
 <meta property="og:type" content="${ogType}"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(site.name)}"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(site.name)}">
@@ -630,6 +630,14 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method
 if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>{const c=x.clone();caches.open(V).then(h=>h.put(r,c));return x}).catch(()=>caches.match(r).then(m=>m||caches.match('/offline.html'))));return}
 if(/\\.(css|js|png|webp|svg|jpg|jpeg|woff2?)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>{const c=x.clone();caches.open(V).then(h=>h.put(r,c));return x})))}});
 `);
+  // Hidden (unlisted) page: not in nav, sitemap, llms.txt or search; reachable only by its private link
+  const hk = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hidden-kalimas.json'), 'utf8'));
+  if (/^[a-f0-9]{8,32}$/.test(hk.token)) {
+    const hp = `/s/${hk.token}/`;
+    const hbody = `<section class="sec"><div class="wrap narrow"><h1>${esc(hk.title)}</h1><p class="lead">Arabic text, transliteration and English meaning.</p>${hk.items.map((k) => `<article class="card kalima"><h2>${esc(k.n)}. ${esc(k.name)} <small>(${esc(k.sub)})</small></h2><p class="ar kal-ar" lang="ar" dir="rtl">${esc(k.ar)}</p><p class="kal-tr"><strong>${esc(k.tr)}</strong></p><p class="kal-en">${esc(k.en)}</p></article>`).join('\n')}</div></section>`;
+    fs.mkdirSync(path.join(DIST, 's', hk.token), { recursive: true });
+    fs.writeFileSync(path.join(DIST, 's', hk.token, 'index.html'), layout({ title: `${hk.title} | Tarteela`, desc: 'Private page: the six Kalimas with Arabic text, transliteration and English meaning, shared by Tarteela Online Quran Institute.', path: hp, body: hbody, noindex: 'strict', type: 'WebPage' }));
+  }
   fs.writeFileSync(path.join(DIST, 'offline.html'), layout({ title: 'You are offline | Tarteela', desc: 'You are offline. Reconnect to the internet to continue browsing Tarteela Online Quran Institute.', path: '/offline.html', noindex: true, body: `<section class="sec"><div class="wrap narrow"><h1>You are offline</h1><p>Please check your internet connection and try again. You can also reach us on WhatsApp once you are back online.</p><p><a class="btn btn-p" href="/">Try again</a></p></div></section>` }));
   const xe = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   fs.writeFileSync(path.join(DIST, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${xe(site.name)} Blog</title><link>${abs('/blog/')}</link><atom:link href="${abs('/feed.xml')}" rel="self" type="application/rss+xml"/><description>Guides for parents and students on learning the Quran online.</description><language>en</language>\n${posts.map((p) => `<item><title>${xe(p.title)}</title><link>${abs('/blog/' + p.slug + '/')}</link><guid isPermaLink="true">${abs('/blog/' + p.slug + '/')}</guid><pubDate>${new Date(p.updated + 'T00:00:00Z').toUTCString()}</pubDate><category>${xe(p.category)}</category><description>${xe(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);

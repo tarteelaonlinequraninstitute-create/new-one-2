@@ -287,3 +287,6 @@ h3{font-size:1.15rem}
 .app-row{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ios-tip{font-size:.9rem;color:var(--mut)}
 .share{margin:22px 0 0;font-size:.95rem}.share a{font-weight:600}
 .hadith{margin:0;font-family:var(--serif);font-size:1.5rem;line-height:1.5}.hadith footer{margin-top:10px;font-family:var(--sans);font-size:.95rem;color:var(--mut)}
+.kalima{margin:0 0 22px;padding:26px}.kalima h2{margin:0 0 6px;font-size:1.35rem}.kalima h2 small{font-weight:400;color:var(--mut);font-size:.9em}
+.kal-ar{font-size:1.7rem;text-align:center;margin:18px 0}.kal-tr{font-size:.98rem}.kal-en{color:var(--mut);margin:0}
+@media print{.kalima{break-inside:avoid;box-shadow:none}}
