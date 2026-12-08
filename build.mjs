@@ -274,7 +274,7 @@ function buildHome() {
   const body = `
 <section class="hero pat"><div class="wrap">
 <div>
-<span class="eyebrow">Tarteela Online Quran Institute</span>
+<span class="eyebrow">Tarteela Quran &middot; Online Quran Institute</span>
 <h1>Learn the Holy Quran Online with Qualified Teachers</h1>
 <p class="lead">Personalized Quran learning for children and adults with qualified teachers, flexible schedules and one-to-one live classes from anywhere in the world.</p>
 ${ctaRow(site.default_wa_message)}
@@ -324,8 +324,8 @@ ${testimonials.length ? `<section class="alt"><div class="wrap"><div class="sec-
 
 ${finalCta(site.default_wa_message)}`;
   emit('/', layout({
-    title: 'Tarteela Online Quran Institute | Online Quran Classes',
-    desc: 'Tarteela Online Quran Institute: online Quran academy with one-to-one live classes for kids and adults in Noorani Qaida, Tajweed, Hifz and Islamic studies.',
+    title: 'Tarteela Quran | Tarteela Online Quran Institute',
+    desc: 'Tarteela Quran (Tarteela Online Quran Institute): online Quran academy with one-to-one live classes for kids and adults in Tajweed, Hifz and Noorani Qaida.',
     path: '/', body,
     schema: [...(site.faq_schema ? [{ '@type': 'FAQPage', mainEntity: faqs.slice(0, 4).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []), { '@type': 'ItemList', name: 'Courses', itemListElement: courses.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/courses/${c.slug}/`), name: c.title })) }],
   }), { pri: 1.0, freq: 'weekly' });
