@@ -571,8 +571,9 @@ ${finalCta(site.default_wa_message)}`;
   }), { pri: 0.8, freq: 'weekly' });
 
   for (const cat of usedCats) {
+    const catIntro = (c) => `${list.length} practical, parent-friendly guides on ${c.toLowerCase()} for learning the Quran online with a one-to-one teacher.`;
     const p = `/blog/category/${slugify(cat)}/`, list = posts.filter((x) => x.category === cat);
-    const b = `${crumbsHtml([['Blog', '/blog/'], [cat]])}<section class="page-h"><div class="wrap"><h1>${esc(cat)}</h1><p class="lead">Articles in this category.</p></div></section><section class="alt"><div class="wrap"><h2 class="sr">Articles</h2><div class="grid g3">${list.map(postCard).join('')}</div><p class="center"><a href="/blog/">&larr; All articles</a></p></div></section>`;
+    const b = `${crumbsHtml([['Blog', '/blog/'], [cat]])}<section class="page-h"><div class="wrap"><h1>${esc(cat)}</h1><p class="lead">${esc(catIntro(cat))}</p></div></section><section class="alt"><div class="wrap"><h2 class="sr">Articles</h2><div class="grid g3">${list.map(postCard).join('')}</div><p class="center"><a href="/blog/">&larr; All articles</a> &middot; <a href="/courses/">Our courses</a> &middot; <a href="/pricing/">Fees</a> &middot; <a href="/enroll/">Enrol</a> &middot; <a href="/online-quran-classes/">Countries</a></p></div></section>`;
     emit(p, layout({ title: `${cat} Articles | Tarteela Blog`, desc: `Read Tarteela's guides on ${cat.toLowerCase()}: practical, parent-friendly advice about learning the Quran online.`, path: p, body: b, crumbs: [['Blog', '/blog/'], [cat, p]], type: 'CollectionPage' }), { pri: 0.5 });
   }
 
