@@ -77,3 +77,8 @@ You still need to provide (cannot be invented):
 - Home title starts with the brand; Organization `alternateName` lists Tarteela / Tarteela Quran / Tarteela Online Quran / Tarteela Institute; WebSite alternateName; About and FAQ answer "What is Tarteela Online Quran Institute?".
 - Keep the same name, phone, email and links on Facebook, Instagram, YouTube, LinkedIn and Google Business Profile. Use "Tarteela Online Quran Institute" as the profile name everywhere.
 - Note: "Tarteel" (without the final a) is a different, well-known app. Google may suggest it for the query "tarteela"; build the exact brand through profiles, reviews and backlinks.
+
+## Audit against public SEO/GEO tools (Dec 2026)
+Checked against the categories of claude-seo, geo-seo-claude, SEO-GEO-AEO-Skill and Agentic-SEO-Skill: crawlability, sitemap, robots (now explicit rules for GPTBot, ClaudeBot, Google-Extended, Applebot, Amazonbot and others), schema (FAQPage now also on Home and Pricing), llms.txt, hreflang, images, E-E-A-T pages, IndexNow key file, page weight (home HTML ~29 KB).
+Not possible on GitHub Pages: custom security headers (HSTS/CSP). Use Cloudflare in front or a Node host if you need them.
+IndexNow: after each big update open https://www.bing.com/indexnow?url=https://tarteela.online/&key=f7e51b9a33dba6d5854e45b0add1d7a5 once in a browser.

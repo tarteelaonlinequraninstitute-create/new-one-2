@@ -10,6 +10,11 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin/
@@ -30,12 +35,47 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 User-agent: Googlebot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: YouBot
 Allow: /
 Disallow: /admin/
 Disallow: /api/

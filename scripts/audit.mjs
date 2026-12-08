@@ -100,7 +100,7 @@ const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
 if (!/Sitemap:/.test(robots)) fail('robots.txt has no Sitemap line');
 if (!/OAI-SearchBot[\s\S]*?Allow: \//.test(robots)) fail('robots.txt does not explicitly allow OAI-SearchBot');
 if (/User-agent: \*\s*\n(?:Allow: \/\n)?Disallow: \/\s*\n/.test(robots)) fail('robots.txt blocks everything');
-for (const bot of ['PerplexityBot', 'Googlebot', 'Bingbot']) if (!robots.includes(bot)) warn(`robots.txt does not mention ${bot}`);
+for (const bot of ['PerplexityBot', 'Googlebot', 'Bingbot', 'GPTBot', 'ClaudeBot', 'Google-Extended']) if (!robots.includes(bot)) warn(`robots.txt does not mention ${bot}`);
 if (!fs.existsSync(path.join(DIST, '404.html'))) fail('no 404.html');
 
 // secrets sweep in public files

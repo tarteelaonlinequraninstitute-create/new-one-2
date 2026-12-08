@@ -326,7 +326,7 @@ ${finalCta(site.default_wa_message)}`;
     title: 'Tarteela Online Quran Institute | Online Quran Classes',
     desc: 'Tarteela Online Quran Institute: online Quran academy with one-to-one live classes for kids and adults in Noorani Qaida, Tajweed, Hifz and Islamic studies.',
     path: '/', body,
-    schema: [{ '@type': 'ItemList', name: 'Courses', itemListElement: courses.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/courses/${c.slug}/`), name: c.title })) }],
+    schema: [...(site.faq_schema ? [{ '@type': 'FAQPage', mainEntity: faqs.slice(0, 4).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []), { '@type': 'ItemList', name: 'Courses', itemListElement: courses.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/courses/${c.slug}/`), name: c.title })) }],
   }), { pri: 1.0, freq: 'weekly' });
 }
 
@@ -429,7 +429,7 @@ ${finalCta(site.default_wa_message)}`;
     title: 'Online Quran Classes Fees | Monthly Plans | Tarteela',
     desc: 'Affordable online Quran classes: monthly Quran academy plans from $30, with guides for Kuwait and Oman. One-to-one lessons; fees confirmed on WhatsApp.',
     path: '/pricing/', body, crumbs: [['Pricing & Packages', '/pricing/']],
-    schema: [{ '@type': 'Service', '@id': abs('/pricing/') + '#service', name: 'Online Quran classes', provider: SEARCH_ORG, serviceType: 'Online Quran education', areaServed: countries.map((c) => ({ '@type': 'Country', name: c.name })), hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Monthly plans', itemListElement: pricing.plans.filter((p) => /\d/.test(p.price)).map((p) => ({ '@type': 'Offer', name: p.name + ' plan', description: [p.classes, p.duration].filter(Boolean).join(', ') || undefined, priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price.replace(/[^0-9.]/g, ''), priceCurrency: /\$/.test(p.price) ? 'USD' : undefined, unitText: 'MONTH' } })) } }],
+    schema: [...(site.faq_schema ? [{ '@type': 'FAQPage', mainEntity: feeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []), { '@type': 'Service', '@id': abs('/pricing/') + '#service', name: 'Online Quran classes', provider: SEARCH_ORG, serviceType: 'Online Quran education', areaServed: countries.map((c) => ({ '@type': 'Country', name: c.name })), hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Monthly plans', itemListElement: pricing.plans.filter((p) => /\d/.test(p.price)).map((p) => ({ '@type': 'Offer', name: p.name + ' plan', description: [p.classes, p.duration].filter(Boolean).join(', ') || undefined, priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price.replace(/[^0-9.]/g, ''), priceCurrency: /\$/.test(p.price) ? 'USD' : undefined, unitText: 'MONTH' } })) } }],
   }), { pri: 0.8 });
 }
 
@@ -616,7 +616,7 @@ function build404() {
 function buildFiles(posts) {
   const urls = pages.map((u) => `<url><loc>${abs(u.p)}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri.toFixed(1)}</priority></url>`).join('\n');
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-  const ai = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'Googlebot', 'Bingbot'];
+  const ai = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'Googlebot', 'Google-Extended', 'Bingbot', 'Applebot', 'Applebot-Extended', 'Amazonbot', 'DuckAssistBot', 'YouBot'];
   const train = site.block_ai_training ? ['GPTBot', 'Google-Extended', 'CCBot', 'ClaudeBot'] : [];
   fs.writeFileSync(path.join(DIST, 'robots.txt'), `# ${site.name}\n# Search and AI-search crawlers are explicitly welcome on public pages.\n${ai.map((a) => `User-agent: ${a}\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n`).join('\n')}\n${train.map((a) => `User-agent: ${a}\nDisallow: /\n`).join('\n')}${train.length ? '\n' : ''}User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${abs('/sitemap.xml')}\n`);
   // (blog feed is written below)
