@@ -1,7 +1,7 @@
 ---
 title: Quran Learning Schedule for Busy Families
 category: Parents & Routine
-description: How busy families can build a realistic Quran learning schedule around school, work, activities and Ramadan, with sample weekly plans and tips for staying consistent.
+description: How busy families can build a realistic Quran learning schedule around school, work and Ramadan, with sample weekly plans and consistency tips.
 summary: Busy families succeed with short, regular lessons at a fixed time, a realistic number of classes per week, and a plan for exams, travel and Ramadan agreed with the teacher in advance.
 published: 2026-11-27
 courses: quran-classes-for-kids, noorani-qaida-classes

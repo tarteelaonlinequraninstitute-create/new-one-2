@@ -1,7 +1,7 @@
 ---
 title: How to Choose the Best Online Quran Academy for Kids
 category: Choosing a Quran Academy
-description: A practical checklist for parents choosing an online Quran academy for children: teacher quality, class format, progress updates, safety and the questions to ask first.
+description: A parent's checklist for choosing an online Quran academy for children: teacher quality, class format, progress updates, safety and key questions.
 summary: Choose an academy that teaches live and one-to-one, lets you ask about teacher qualifications, offers a trial class, explains how progress is reported and makes no guaranteed-completion promises.
 published: 2026-11-27
 courses: quran-classes-for-kids, noorani-qaida-classes

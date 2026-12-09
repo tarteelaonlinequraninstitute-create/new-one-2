@@ -1,7 +1,7 @@
 ---
 title: Online Quran Classes for Families in the UK and USA
 category: Families by Country
-description: Online Quran classes for families in the UK and USA: class timings across time zones, one-to-one teachers, female teacher options and how to begin with a trial enquiry.
+description: Online Quran classes for UK and USA families: timings across time zones, one-to-one teachers, female teacher options and how to enquire.
 summary: A guide for families in the UK and USA on fitting live online Quran lessons around school, work and time zones.
 published: 2026-12-04
 courses: quran-classes-for-kids, quran-classes-for-adults

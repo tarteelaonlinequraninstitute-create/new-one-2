@@ -1,0 +1,7 @@
+# ai.txt for https://tarteela.online/
+User-Agent: *
+Allow: /
+Disallow: /s/
+Summary: https://tarteela.online/llms.txt
+Full: https://tarteela.online/llms-full.txt
+Contact: tarteelaonlinequraninstitute@gmail.com
