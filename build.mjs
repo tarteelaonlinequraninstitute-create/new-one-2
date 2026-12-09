@@ -125,7 +125,7 @@ gtag('set','ads_data_redaction',true);
 const gtmHash = crypto.createHash('md5').update(GTM_JS).digest('hex').slice(0, 8);
 const jsHash = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets/main.js'))).digest('hex').slice(0, 8);
 
-const NAV = [['/', 'Home'], ['/courses/', 'Courses'], ['/pricing/', 'Pricing'], ['/about/', 'About'], ['/contact/', 'Contact']];
+const NAV = [['/', 'Home'], ['/courses/', 'Courses'], ['/pricing/', 'Pricing'], ['/faqs/', 'FAQs'], ['/about/', 'About'], ['/contact/', 'Contact']];
 
 function header(cur) {
   const nav = NAV.map((n) => {
