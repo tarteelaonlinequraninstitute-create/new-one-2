@@ -291,3 +291,5 @@ h3{font-size:1.15rem}
 .kal-ar{font-size:1.7rem;text-align:center;margin:18px 0}.kal-tr{font-size:.98rem}.kal-en{color:var(--mut);margin:0}
 @media print{.kalima{break-inside:avoid;box-shadow:none}}
 .follow{margin:14px 0 0;font-size:.95rem}.follow a{font-weight:600}
+
+.social-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0 22px}.social-card{display:flex;flex-direction:column;gap:4px;padding:18px;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .15s}.social-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,46,35,.14)}.social-card strong{color:var(--green,#14543f);font-size:1.05rem}.social-card span{font-size:.8rem;color:#5b6b63}
