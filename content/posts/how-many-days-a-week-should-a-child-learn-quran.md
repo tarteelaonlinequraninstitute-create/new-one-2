@@ -17,7 +17,7 @@ Good for: younger children, a heavy school week, or a first term while the habit
 Good for: children who want faster progress, those learning Hifz, or older students with time after school. Short daily lessons help memory and fluency because the material stays fresh.
 
 ## Class length
-Younger children usually do better with shorter classes of around 20 minutes, while 30 minutes suits older children and adults. At Tarteela, our Basic plan is 2 days a week, Standard is 5 days a week at 20 minutes, and Premium is 30-minute lessons; see [pricing](/pricing/).
+Younger children usually do better with shorter classes of around 20 minutes, while 30 minutes suits older children and adults. At Tarteela, our Basic plan is 2 days a week, Standard is 5 days a week at almost 20 minutes, and Premium is almost 30-minute lessons; see [pricing](/pricing/).
 
 ## How to decide
 1. Choose a time when the child is alert, not right after a long school day.

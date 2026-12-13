@@ -19,8 +19,8 @@ Fees for online Quran classes vary a lot, which is why it helps to know what you
 
 ## Tarteela monthly plans
 - **Basic: $30 per month,** 2 days per week.
-- **Standard: $45 per month,** 5 days per week, 20 minutes per class.
-- **Premium: $60 per month,** 30 minutes per class.
+- **Standard: $45 per month,** 5 days per week, almost 20 minutes per class.
+- **Premium: $60 per month,** almost 30 minutes per class.
 
 For families in **Kuwait** we also share a guide of 9 to 15 KWD per month, and for **Oman** 12 to 20 OMR per month. Final fees are confirmed on WhatsApp after your requirements are discussed. See the full [pricing page](/pricing/).
 
