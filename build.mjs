@@ -620,7 +620,7 @@ function build404() {
 function buildFiles(posts) {
   const urls = pages.map((u) => `<url><loc>${abs(u.p)}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri.toFixed(1)}</priority></url>`).join('\n');
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-  const ai = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'Googlebot', 'Google-Extended', 'Bingbot', 'Applebot', 'Applebot-Extended', 'Amazonbot', 'DuckAssistBot', 'YouBot'];
+  const ai = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'Googlebot', 'Google-Extended', 'Bingbot', 'Applebot', 'Applebot-Extended', 'Amazonbot', 'DuckAssistBot', 'YouBot', 'CCBot', 'Meta-ExternalAgent'];
   const train = site.block_ai_training ? ['GPTBot', 'Google-Extended', 'CCBot', 'ClaudeBot'] : [];
   fs.writeFileSync(path.join(DIST, 'robots.txt'), `# ${site.name}\n# Search and AI-search crawlers are explicitly welcome on public pages.\n${ai.map((a) => `User-agent: ${a}\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n`).join('\n')}\n${train.map((a) => `User-agent: ${a}\nDisallow: /\n`).join('\n')}${train.length ? '\n' : ''}User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${abs('/sitemap.xml')}\n`);
   // (blog feed is written below)

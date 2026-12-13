@@ -80,6 +80,16 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 User-agent: *
 Allow: /
 Disallow: /admin/
