@@ -1,7 +1,7 @@
 ---
 title: How to Find a Qualified Female Quran Teacher Online
 category: Choosing a Quran Academy
-description: How to find a qualified female Quran teacher online for yourself or your daughters: what to ask about qualifications, teaching experience, safety and class setup.
+description: How to find a qualified female Quran teacher online for yourself or your daughters: what to ask about qualifications, experience, safety and setup.
 summary: Ask the academy about the teacher's training, experience with your student's age group, recitation taught and class format, and arrange a trial lesson before committing to a female teacher.
 published: 2026-11-27
 courses: female-quran-teachers, quran-classes-for-adults

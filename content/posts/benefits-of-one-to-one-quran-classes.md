@@ -1,7 +1,7 @@
 ---
 title: Benefits of One-to-One Quran Classes
 category: Choosing a Quran Academy
-description: Why one-to-one Quran classes work well: personal correction, a pace set by the student, flexible timing, better focus for children and comfort for adults and women.
+description: Why one-to-one Quran classes work well: personal correction, a pace set by the student, flexible timing, better focus for children and comfort for adults.
 summary: One-to-one Quran classes give the student the teacher's full attention, so mistakes are corrected immediately, the pace matches the learner and shy students and adults feel comfortable reciting.
 published: 2026-11-27
 courses: online-quran-reading-classes, quran-classes-for-kids

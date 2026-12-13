@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy | Tarteela Online Quran Institute
-description: How Tarteela Online Quran Institute collects, uses and protects personal information, including children's details, enquiry forms, WhatsApp and optional analytics.
+description: How Tarteela Online Quran Institute collects, uses and protects personal data, including children's details, enquiry forms, WhatsApp and analytics.
 updated: 2026-11-27
 ---
 

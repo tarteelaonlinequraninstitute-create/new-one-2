@@ -1,7 +1,7 @@
 ---
 title: What Is Tajweed and Why Does It Matter?
 category: Tajweed & Recitation
-description: What is Tajweed? A clear beginner guide to Tajweed in Quran recitation: meaning, why it matters, the basic areas and how a live teacher helps you learn it correctly.
+description: What is Tajweed? A clear beginner guide to Tajweed in Quran recitation: meaning, why it matters, the basic areas and how a live teacher helps.
 summary: Tajweed means reciting the Quran with the correct pronunciation and rules. This guide explains the idea in simple words and how to start learning it.
 published: 2026-12-04
 courses: quran-with-tajweed, online-quran-reading-classes

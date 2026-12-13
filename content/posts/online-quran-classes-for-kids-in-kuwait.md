@@ -1,7 +1,7 @@
 ---
 title: Online Quran Classes for Kids in Kuwait
 category: Families by Country
-description: A guide for parents in Kuwait to online Quran classes for children: timing around school, Fridays and Ramadan, language needs, choosing a teacher and what to expect.
+description: A guide for parents in Kuwait to online Quran classes for children: timing around school, Fridays and Ramadan, language needs and choosing a teacher.
 summary: Families in Kuwait can arrange one-to-one live Quran classes in Kuwait time (UTC+3), usually after school or at the weekend, with timings adjusted for exams and Ramadan.
 published: 2026-11-27
 courses: quran-classes-for-kids, noorani-qaida-classes, hifz-ul-quran-program

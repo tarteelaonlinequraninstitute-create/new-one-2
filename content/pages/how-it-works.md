@@ -1,6 +1,6 @@
 ---
 title: How It Works | Online Quran Classes at Tarteela
-description: How online Quran classes work at Tarteela: a free level assessment, a one-to-one lesson structure, progress updates for parents and a safe, respectful class environment.
+description: How online Quran classes work at Tarteela: a free level assessment, one-to-one lessons, progress updates for parents and a safe, respectful class.
 updated: 2026-12-04
 ---
 

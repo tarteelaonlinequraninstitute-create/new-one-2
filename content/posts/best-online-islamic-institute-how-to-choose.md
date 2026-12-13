@@ -1,7 +1,7 @@
 ---
 title: How to Choose the Best Online Islamic Institute
 category: Choosing a Quran Academy
-description: How to choose the best online Islamic institute for Quran, Tajweed, Hifz and Islamic studies: what to check, what to avoid and questions to ask before you enrol.
+description: How to choose the best online Islamic institute for Quran, Tajweed, Hifz and Islamic studies: what to check, what to avoid and what to ask first.
 summary: A practical guide to choosing an online Islamic institute for Quran, Tajweed, Hifz and Islamic studies, with clear questions to ask.
 published: 2026-12-04
 courses: islamic-studies, quran-with-tajweed

@@ -1,6 +1,6 @@
 ---
-title: About Tarteela Online Quran Institute | Online Quran Teachers
-description: Learn how Tarteela Online Quran Institute teaches the Quran online: one-to-one live classes, teacher matching, parent communication, progress updates and child privacy.
+title: About Tarteela Online Quran Institute | Quran Teachers
+description: How Tarteela Online Quran Institute teaches the Quran online: one-to-one live classes, teacher matching, parent updates, progress reports and child privacy.
 updated: 2026-11-27
 ---
 

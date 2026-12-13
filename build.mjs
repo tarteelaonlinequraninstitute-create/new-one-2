@@ -192,7 +192,7 @@ function layout({ title, desc, path: p, body, crumbs = [], schema = [], type = '
   const graph = [
     orgNode(),
     { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, alternateName: 'Tarteela', publisher: { '@id': abs('/#organization') }, inLanguage: 'en' },
-    { '@type': type, '@id': url + '#webpage', url, name: title, description: desc, isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#organization') }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), ...(trail ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}) },
+    { '@type': type, '@id': url + '#webpage', url, name: title, description: desc, isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#organization') }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), ...(noindex ? {} : { speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.lead', '.note'] } }), ...(trail ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}) },
     ...(trail ? [{ '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: trail }] : []),
     ...schema,
   ];
@@ -210,7 +210,7 @@ ${a.gtm ? `<!-- Google Tag Manager ${esc(a.gtm)} (consent mode: denied until vis
 <meta name="author" content="${esc(site.name)}"><meta name="format-detection" content="telephone=no">
 <meta name="robots" content="${noindex === 'strict' ? 'noindex,nofollow,noarchive,nosnippet,noimageindex' : noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
 <meta name="theme-color" content="#0b6b4d">
-<meta property="og:type" content="${ogType}"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(site.name)}"><meta property="og:locale" content="en_US">
+<meta property="og:type" content="${ogType}"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(site.name)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(site.name)}">
 ${extraMeta}${verify}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,7 +234,7 @@ function emit(p, html, opts = {}) {
   const file = p === '/404.html' ? path.join(DIST, '404.html') : path.join(DIST, p, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
-  if (!opts.noSitemap) pages.push({ p, lastmod: opts.lastmod || BUILD_DATE, pri: opts.pri ?? 0.6, freq: opts.freq || 'monthly' });
+  if (!opts.noSitemap) pages.push({ p, lastmod: opts.lastmod || '', pri: opts.pri ?? 0.6, freq: opts.freq || 'monthly' });
 }
 
 /* ------------------------------------------------------------ components */
@@ -326,7 +326,7 @@ ${testimonials.length ? `<section class="alt"><div class="wrap"><div class="sec-
 
 ${finalCta(site.default_wa_message)}`;
   emit('/', layout({
-    title: 'Tarteela Quran | Tarteela Online Quran Institute',
+    title: 'Tarteela Quran | Online Quran Classes for Kids & Adults',
     desc: 'Tarteela Quran (Tarteela Online Quran Institute): online Quran academy with one-to-one live classes for kids and adults in Tajweed, Hifz and Noorani Qaida.',
     path: '/', body,
     schema: [...(site.faq_schema ? [{ '@type': 'FAQPage', mainEntity: faqs.slice(0, 4).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []), { '@type': 'ItemList', name: 'Courses', itemListElement: courses.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/courses/${c.slug}/`), name: c.title })) }],
@@ -387,7 +387,7 @@ function buildCountries() {
 ${finalCta(site.default_wa_message)}`;
   emit('/online-quran-classes/', layout({
     title: 'Online Quran Classes Worldwide by Country | Tarteela',
-    desc: 'Online Quran classes for families in Kuwait, Oman, Saudi Arabia, UAE, UK, USA, Canada, Australia, Pakistan, Germany and Norway, scheduled in your local time zone.',
+    desc: 'Online Quran classes for families in Kuwait, Oman, Saudi Arabia, UAE, UK, USA, Canada, Australia, Pakistan, Germany and Norway, in your local time.',
     path: '/online-quran-classes/', body: hubBody, crumbs: [['Online Quran Classes by Country', '/online-quran-classes/']],
   }), { pri: 0.8 });
 
@@ -509,7 +509,19 @@ ${ctaRow(site.default_wa_message, 'Message on WhatsApp', ['Enroll Now', '/enroll
   }), { pri: 0.7 });
 }
 
-function mdPage({ file, p, title, desc, crumbLabel, extraAfter = '', pri = 0.5, lead = '', h1 = '' }) {
+function howToSchema(mdBody, name, p) {
+  const steps = [];
+  for (const part of mdBody.split(/^## /m).slice(1)) {
+    const [head, ...rest] = part.split('\n');
+    const m = head.match(/^(\d+)\.\s+(.*)$/);
+    if (!m) continue;
+    const text = rest.join('\n').trim().split(/\n\s*\n/)[0].replace(/[*_`#>\[\]]/g, '').replace(/\(([^)]*)\)/g, '').replace(/\s+/g, ' ').trim();
+    if (text) steps.push({ '@type': 'HowToStep', position: Number(m[1]), name: m[2].trim(), text, url: abs(p) + '#' + slugify(head.trim()) });
+  }
+  return steps.length >= 3 ? [{ '@type': 'HowTo', '@id': abs(p) + '#howto', name: 'How online Quran classes work at Tarteela', description: 'The steps from a free level assessment to live one-to-one lessons and progress updates for parents.', step: steps }] : [];
+}
+
+function mdPage({ file, p, title, desc, crumbLabel, extraAfter = '', pri = 0.5, lead = '', h1 = '', howto = false }) {
   const raw = fs.readFileSync(path.join(ROOT, 'content/pages', file), 'utf8');
   const { meta, body } = frontMatter(raw);
   const { html } = md(body);
@@ -517,7 +529,7 @@ function mdPage({ file, p, title, desc, crumbLabel, extraAfter = '', pri = 0.5, 
   const out = `${crumbsHtml([[crumbLabel]])}
 <section class="page-h pat"><div class="wrap"><h1>${esc(h1 || meta.h1 || title)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</div></section>
 <section><div class="wrap narrow prose">${html}<p class="help">Last updated: ${fmtDate(updated)}</p></div></section>${extraAfter}`;
-  emit(p, layout({ title: meta.title || title, desc: meta.description || desc, path: p, body: out, crumbs: [[crumbLabel, p]], type: p === '/about/' ? 'AboutPage' : 'WebPage', modified: updated }), { pri, lastmod: updated });
+  emit(p, layout({ title: meta.title || title, desc: meta.description || desc, path: p, body: out, crumbs: [[crumbLabel, p]], type: p === '/about/' ? 'AboutPage' : 'WebPage', modified: updated, schema: howto ? howToSchema(body, meta.title || title, p) : [] }), { pri, lastmod: updated });
 }
 
 function teacherBlock() {
@@ -607,7 +619,7 @@ ${coursesLinked.length ? `<h2>Related courses</h2><ul>${coursesLinked.map((c) =>
       author: { '@type': 'Organization', name: post.author, url: abs('/about/') }, publisher: SEARCH_ORG,
       mainEntityOfPage: { '@id': abs(p) + '#webpage' }, articleSection: post.category, wordCount: post.words, inLanguage: 'en',
     }];
-    emit(p, layout({ title: post.title.length > 52 ? post.title : `${post.title} | Tarteela`, desc: post.description, path: p, body, crumbs: [['Blog', '/blog/'], [post.title, p]], schema, type: 'WebPage', ogType: 'article', cur: '/blog/', modified: post.updated, extraMeta: `<meta property="article:published_time" content="${post.published}"><meta property="article:modified_time" content="${post.updated}"><meta property="article:section" content="${esc(post.category)}"><meta property="article:author" content="${esc(post.author)}">\n` }), { pri: 0.7, lastmod: post.updated });
+    emit(p, layout({ title: post.title.length > 50 ? post.title : `${post.title} | Tarteela`, desc: post.description, path: p, body, crumbs: [['Blog', '/blog/'], [post.title, p]], schema, type: 'WebPage', ogType: 'article', cur: '/blog/', modified: post.updated, extraMeta: `<meta property="article:published_time" content="${post.published}"><meta property="article:modified_time" content="${post.updated}"><meta property="article:section" content="${esc(post.category)}"><meta property="article:author" content="${esc(post.author)}">\n` }), { pri: 0.7, lastmod: post.updated });
   }
   return posts;
 }
@@ -618,7 +630,8 @@ function build404() {
 }
 
 function buildFiles(posts) {
-  const urls = pages.map((u) => `<url><loc>${abs(u.p)}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri.toFixed(1)}</priority></url>`).join('\n');
+  const DEFAULT_LASTMOD = pages.map((u) => u.lastmod).filter(Boolean).sort().pop() || site.published;
+  const urls = pages.map((u) => `<url><loc>${abs(u.p)}</loc><lastmod>${u.lastmod || DEFAULT_LASTMOD}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri.toFixed(1)}</priority></url>`).join('\n');
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   const ai = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'Googlebot', 'Google-Extended', 'Bingbot', 'Applebot', 'Applebot-Extended', 'Amazonbot', 'DuckAssistBot', 'YouBot', 'CCBot', 'Meta-ExternalAgent'];
   const train = site.block_ai_training ? ['GPTBot', 'Google-Extended', 'CCBot', 'ClaudeBot'] : [];
@@ -670,7 +683,7 @@ buildFaqs();
 buildEnroll();
 buildContact();
 mdPage({ file: 'about.md', p: '/about/', title: 'About Tarteela Online Quran Institute', desc: 'About Tarteela Online Quran Institute: how we teach Quran online, how teachers are matched, parent updates and child privacy.', crumbLabel: 'About Us', pri: 0.8, lead: 'A caring online Quran learning institute for children, adults and families worldwide.', extraAfter: teacherBlock() });
-mdPage({ file: 'how-it-works.md', h1: 'How It Works', p: '/how-it-works/', title: 'How It Works | Online Quran Classes at Tarteela', desc: 'How Tarteela teaches Quran online: a level assessment, one-to-one lessons, progress updates for parents and a safe class environment.', crumbLabel: 'How It Works', pri: 0.7 });
+mdPage({ file: 'how-it-works.md', howto: true, h1: 'How It Works', p: '/how-it-works/', title: 'How It Works | Online Quran Classes at Tarteela', desc: 'How Tarteela teaches Quran online: a level assessment, one-to-one lessons, progress updates for parents and a safe class environment.', crumbLabel: 'How It Works', pri: 0.7 });
 mdPage({ file: 'editorial-policy.md', h1: 'Editorial Policy', p: '/editorial-policy/', title: 'Editorial Policy | Tarteela Online Quran Institute', desc: 'How Tarteela writes, checks and updates its articles, what we do not claim, and how to report an error or ask for a correction.', crumbLabel: 'Editorial Policy', pri: 0.5 });
 mdPage({ file: 'glossary.md', h1: 'Quran Learning Glossary', p: '/glossary/', title: 'Quran Learning Glossary: Ilm, Tajweed, Tarteel, Hifz | Tarteela', desc: 'Plain-English meanings of Ilm, Tajweed, Tarteel, Hifz, Qaida, Tafsir and other Arabic words used when learning the Quran online.', crumbLabel: 'Quran Glossary', pri: 0.7 });
 mdPage({ file: 'compare.md', h1: 'Compare Your Options', p: '/compare/', title: 'One-to-One Online Quran Classes vs Group, Madrasa and Apps', desc: 'Compare one-to-one online Quran classes with group classes, local madrasas and apps or recorded videos on attention, Tajweed correction, flexibility and cost.', crumbLabel: 'Compare Options', pri: 0.7 });

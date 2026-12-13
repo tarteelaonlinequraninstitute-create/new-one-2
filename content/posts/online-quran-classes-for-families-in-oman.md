@@ -1,7 +1,7 @@
 ---
 title: Online Quran Classes for Families in Oman
 category: Families by Country
-description: How families in Oman can arrange online Quran classes: timings in Gulf Standard Time, reaching teachers outside big cities, female teachers and typical monthly fees.
+description: How families in Oman can arrange online Quran classes: Gulf Standard Time timings, teachers outside big cities, female teachers and typical monthly fees.
 summary: Families in Oman can learn Quran online through live one-to-one classes scheduled in Gulf Standard Time (UTC+4), with options for female teachers and typical fees of 12 to 20 OMR per month.
 published: 2026-11-27
 courses: quran-classes-for-kids, female-quran-teachers, quran-classes-for-adults

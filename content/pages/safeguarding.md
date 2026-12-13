@@ -1,5 +1,5 @@
 ---
-title: Child Safety and Safeguarding | Tarteela Online Quran Institute
+title: Child Safety and Safeguarding | Tarteela
 description: How Tarteela keeps online Quran classes safe for children: one-to-one live lessons, parent presence, no recording without consent, and how to raise a concern.
 updated: 2026-12-05
 ---

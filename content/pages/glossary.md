@@ -1,5 +1,5 @@
 ---
-title: Quran Learning Glossary - Ilm, Tajweed, Tarteel, Hifz and More
+title: Quran Learning Glossary: Ilm, Tajweed, Tarteel, Hifz
 description: Plain-English meanings of Ilm, Tajweed, Tarteel, Hifz, Tilawah, Qaida, Tafsir, Makharij and other Arabic words used when learning the Quran online.
 updated: 2026-12-09
 ---
