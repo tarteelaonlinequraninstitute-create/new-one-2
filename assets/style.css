@@ -293,3 +293,11 @@ h3{font-size:1.15rem}
 .follow{margin:14px 0 0;font-size:.95rem}.follow a{font-weight:600}
 
 .social-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0 22px}.social-card{display:flex;flex-direction:column;gap:4px;padding:18px;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .15s}.social-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,46,35,.14)}.social-card strong{color:var(--green,#14543f);font-size:1.05rem}.social-card span{font-size:.8rem;color:#5b6b63}
+
+.find{margin:40px auto 0;max-width:820px;text-align:center;padding:26px 22px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--r)}
+.find h3{margin:0 0 14px;font-size:1.15rem}
+.find .chips{justify-content:center;margin:0 0 18px}
+.find .chip{transition:background .15s,color .15s,border-color .15s}
+.find .chip:hover,.find .chip:focus-visible{background:var(--em);color:#fff;border-color:var(--em)}
+.reads{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;margin:0;font-size:.95rem}
+.reads strong{width:100%;font-weight:600;color:var(--ink)}

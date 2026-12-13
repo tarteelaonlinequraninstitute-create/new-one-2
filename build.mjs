@@ -309,7 +309,9 @@ ${site.hero_image ? `<img src="${esc(site.hero_image)}" width="560" height="420"
 <article class="card"><h3><a href="/courses/hifz-ul-quran-program/">Online Hifz classes</a></h3><p>Quran memorization classes online with a teacher, daily revision and parent updates.</p></article>
 <article class="card"><h3><a href="/courses/noorani-qaida-classes/">Noorani Qaida online</a></h3><p>Learn Arabic letters and basic Quran reading step by step for kids and beginners.</p></article>
 </div>
-<p class="center">Prefer your country? See online Quran classes in ${countries.map((c) => `<a href="/online-quran-classes/${c.slug}/">${esc(c.name)}</a>`).join(', ')}. Not sure where to start? Read <a href="/blog/how-to-learn-quran-online-from-home/">how to learn Quran online from home</a>, <a href="/blog/how-do-online-quran-classes-work/">how online Quran classes work</a> or <a href="/blog/how-much-do-online-quran-classes-cost/">what online Quran classes cost</a>.</p></div></section>
+<div class="find"><h3>Find classes in your country</h3>
+<div class="chips">${countries.map((c) => `<a class="chip" href="/online-quran-classes/${c.slug}/">${esc(c.name)}</a>`).join('')}</div>
+<p class="reads"><strong>Not sure where to start?</strong> <a href="/blog/how-to-learn-quran-online-from-home/">Learn Quran online from home</a><a href="/blog/how-do-online-quran-classes-work/">How online classes work</a><a href="/blog/how-much-do-online-quran-classes-cost/">What classes cost</a></p></div></div></section>
 
 <section><div class="wrap"><div class="sec-h"><h2>How it works</h2></div>
 <ol class="steps"><li><b>Send an enquiry</b>Form or WhatsApp.</li><li><b>Tell us your needs</b>Age, level and goals.</li><li><b>Pick teacher and time</b>We suggest a schedule.</li><li><b>Start learning</b>Live one-to-one lessons.</li><li><b>Get updates</b>Regular progress news.</li></ol></div></section>
