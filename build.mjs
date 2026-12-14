@@ -183,7 +183,13 @@ const orgNode = () => {
   return n;
 };
 
-function layout({ title, desc, path: p, body, crumbs = [], schema = [], type = 'WebPage', ogImage, noindex = false, ogType = 'website', cur, extraMeta = '', modified = '' }) {
+const LOC = readJSON('localized.json');
+const LOC_PATHS = ['/', ...Object.values(LOC).map((l) => l.path)];
+const hreflangTags = (p, url) => LOC_PATHS.includes(p)
+  ? [['en', '/'], ...Object.values(LOC).map((l) => [l.code, l.path]), ['x-default', '/']].map(([c, h]) => `<link rel="alternate" hreflang="${c}" href="${abs(h)}">`).join('')
+  : `<link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">`;
+
+function layout({ title, desc, path: p, body, crumbs = [], schema = [], type = 'WebPage', ogImage, noindex = false, ogType = 'website', cur, extraMeta = '', modified = '', lang = 'en', dir = '', headerHtml = '' }) {
   if (title.length > 66) warnings.push(`Title too long (${title.length}): ${p} -> ${title}`);
   if (desc.length > 170 || desc.length < 70) warnings.push(`Description length ${desc.length}: ${p}`);
   const url = abs(p);
@@ -192,7 +198,7 @@ function layout({ title, desc, path: p, body, crumbs = [], schema = [], type = '
   const graph = [
     orgNode(),
     { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, alternateName: 'Tarteela', publisher: { '@id': abs('/#organization') }, inLanguage: 'en' },
-    { '@type': type, '@id': url + '#webpage', url, name: title, description: desc, isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#organization') }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), ...(noindex ? {} : { speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.lead', '.note'] } }), ...(trail ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}) },
+    { '@type': type, '@id': url + '#webpage', url, name: title, description: desc, isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#organization') }, inLanguage: lang, ...(modified ? { dateModified: modified } : {}), ...(noindex ? {} : { speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.lead', '.note'] } }), ...(trail ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}) },
     ...(trail ? [{ '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: trail }] : []),
     ...schema,
   ];
@@ -200,12 +206,12 @@ function layout({ title, desc, path: p, body, crumbs = [], schema = [], type = '
   const cfg = { whatsapp: WA, formEndpoint: site.form_endpoint || '', ga4: a.ga4 || '', gtm: a.gtm || '', metaPixel: a.meta_pixel || '' };
   const verify = (a.google_site_verification ? `<meta name="google-site-verification" content="${esc(a.google_site_verification)}">` : '') + (a.bing_site_verification ? `<meta name="msvalidate.01" content="${esc(a.bing_site_verification)}">` : '');
   const html = `<!doctype html>
-<html lang="en"><head>
+<html lang="${lang}"${dir ? ` dir="${dir}"` : ''}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${a.gtm ? `<!-- Google Tag Manager ${esc(a.gtm)} (consent mode: denied until visitor accepts) --><script src="/assets/gtm.js?v=${gtmHash}"></script>\n` : ''}<link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
+${hreflangTags(p, url)}
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)} Blog" href="${abs('/feed.xml')}">
 <meta name="author" content="${esc(site.name)}"><meta name="format-detection" content="telephone=no">
 <meta name="robots" content="${noindex === 'strict' ? 'noindex,nofollow,noarchive,nosnippet,noimageindex' : noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
@@ -213,13 +219,12 @@ ${a.gtm ? `<!-- Google Tag Manager ${esc(a.gtm)} (consent mode: denied until vis
 <meta property="og:type" content="${ogType}"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(site.name)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(site.name)}">
 ${extraMeta}${verify}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v=${cssHash}">
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 </head><body>${a.gtm ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${esc(a.gtm)}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ''}
-${header(cur || p)}
+${headerHtml || header(cur || p)}
 <main id="main">
 ${body}
 </main>
@@ -692,6 +697,36 @@ mdPage({ file: 'compare.md', h1: 'Compare Your Options', p: '/compare/', title: 
 mdPage({ file: 'safeguarding.md', h1: 'Child Safety and Safeguarding', p: '/safeguarding/', title: 'Child Safety and Safeguarding | Tarteela', desc: 'How Tarteela keeps online Quran classes safe for children: one-to-one live lessons, parent presence, no recording without consent, and how to raise a concern.', crumbLabel: 'Safeguarding', pri: 0.6 });
 mdPage({ file: 'cookies.md', h1: 'Cookie Policy', p: '/cookies/', title: 'Cookie Policy | Tarteela Online Quran Institute', desc: 'How Tarteela Online Quran Institute uses cookies and local storage, what analytics are used only after you accept, and how to change your choice.', crumbLabel: 'Cookie Policy', pri: 0.3 });
 mdPage({ file: 'privacy-policy.md', p: '/privacy-policy/', title: 'Privacy Policy | Tarteela Online Quran Institute', desc: 'How Tarteela Online Quran Institute collects, uses and protects personal information, including children\'s data, enquiry forms, WhatsApp and analytics cookies.', crumbLabel: 'Privacy Policy', h1: 'Privacy Policy' });
+// ---- Arabic / Urdu landing pages (RTL) ----
+function localHeader(l) {
+  const others = [['/', 'English', 'en'], ...Object.values(LOC).filter((o) => o.code !== l.code).map((o) => [o.path, o.name, o.code])];
+  return `<a class="skip" href="#main">${esc(l.skip || '↓')}</a>
+<header class="hdr"><div class="wrap">
+<a class="brand" href="${l.path}" aria-label="${esc(site.name)}"><img src="/assets/img/logo-256.webp" width="64" height="64" alt="${esc(site.name)}" decoding="async"></a>
+<nav class="lang-sw" aria-label="Language">${others.map(([h, n, c]) => `<a href="${h}" hreflang="${c}" lang="${c}">${esc(n)}</a>`).join('')}<a class="btn btn-wa btn-sm" href="${waLink(l.wa)}" target="_blank" rel="noopener">${esc(l.cta2)}</a></nav>
+</div></header>`;
+}
+
+function localPage(l) {
+  const courseLinks = courses.map((c) => `<li><a href="/courses/${c.slug}/" hreflang="en" lang="en">${esc(l.courses[c.slug] || c.title)}</a></li>`).join('');
+  const countryLinks = countries.filter((c) => l.countries[c.slug]).map((c) => `<li><a href="/online-quran-classes/${c.slug}/" hreflang="en" lang="en">${esc(l.countries[c.slug])}</a></li>`).join('');
+  const body = `<section class="page-h pat"><div class="wrap"><h1>${esc(l.h1)}</h1><p class="lead">${esc(l.lead)}</p>
+<div class="cta-row"><a class="btn btn-p" href="/enroll/?trial=1" data-cta="trial_${l.code}">${esc(l.cta1)}</a><a class="btn btn-wa" href="${waLink(l.wa)}" target="_blank" rel="noopener" data-cta="whatsapp_${l.code}">${esc(l.cta2)}</a></div></div></section>
+<section><div class="wrap narrow"><h2>${esc(l.why_h)}</h2><ul class="ticks">${l.why.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div></section>
+<section class="alt"><div class="wrap narrow"><h2>${esc(l.courses_h)}</h2><ul class="ticks">${courseLinks}</ul><p class="help">${esc(l.courses_note)}</p></div></section>
+<section><div class="wrap"><div class="sec-h"><h2>${esc(l.price_h)}</h2></div>
+<div class="grid g3">${l.plans.map((pl) => `<article class="card price"><h3>${esc(pl.n)}</h3><p class="amt">${esc(pl.p)}</p><p>${esc(pl.d)}</p></article>`).join('')}</div>
+<p class="center">${esc(l.regional)}</p><p class="help center">${esc(l.price_note)}</p></div></section>
+<section class="alt"><div class="wrap"><div class="sec-h"><h2>${esc(l.steps_h)}</h2></div>
+<ol class="steps">${l.steps.map((s) => `<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ol></div></section>
+<section><div class="wrap narrow"><h2>${esc(l.faq_h)}</h2>${l.faq.map((f) => `<details class="faq"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div></section>
+<section class="alt"><div class="wrap narrow"><h2>${esc(l.countries_h)}</h2><ul class="ticks">${countryLinks}</ul><p class="help">${esc(l.countries_note)}</p><p><a href="/" hreflang="en" lang="en">${esc(l.home)}</a></p></div></section>
+<section class="cta dark pat-dark"><div class="wrap"><div class="cta-row"><a class="btn btn-g" href="/enroll/?trial=1">${esc(l.cta1)}</a><a class="btn btn-wa" href="${waLink(l.wa)}" target="_blank" rel="noopener">${esc(l.cta2)}</a></div></div></section>`;
+  const schema = [{ '@type': 'FAQPage', '@id': abs(l.path) + '#faq', inLanguage: l.code, mainEntity: l.faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) }];
+  emit(l.path, layout({ title: l.title, desc: l.desc, path: l.path, body, schema, crumbs: [[l.name, l.path]], type: 'WebPage', lang: l.code, dir: l.dir, headerHtml: localHeader(l), cur: l.path, modified: site.published }), { pri: 0.8 });
+}
+Object.values(LOC).forEach(localPage);
+
 mdPage({ file: 'terms-and-conditions.md', p: '/terms-and-conditions/', title: 'Terms and Conditions | Tarteela Online Quran Institute', desc: 'Terms and conditions for online Quran classes at Tarteela Online Quran Institute, covering enrollment, fees, scheduling, conduct and use of this website.', crumbLabel: 'Terms & Conditions', h1: 'Terms and Conditions' });
 const posts = buildBlog();
 build404();

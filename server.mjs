@@ -58,7 +58,7 @@ setInterval(() => { const now = Date.now(); for (const [k, v] of buckets) if (!v
 
 const CSP = [
   "default-src 'self'", "script-src 'self' https://www.googletagmanager.com https://connect.facebook.net",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com",
+  "style-src 'self' 'unsafe-inline'", "font-src 'self'", "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com",
   "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net",
   "frame-src https://www.googletagmanager.com", "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'",
 ].join('; ');

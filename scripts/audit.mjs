@@ -35,7 +35,7 @@ for (const f of htmlFiles) {
   if (!desc) fail(`${name}: missing meta description`); else { if (desc.length < 70 || desc.length > 170) warn(`${name}: description ${desc.length} chars`); (descs.get(desc) || descs.set(desc, []).get(desc)).push(name); }
   if (!canon) fail(`${name}: missing canonical`);
   else if (u !== '/404.html' && u !== '/offline.html' && !u.startsWith('/s/') && !canon.endsWith(u === '/' ? '/' : u)) fail(`${name}: canonical mismatch ${canon}`);
-  if (!/<html lang="en"/.test(html)) fail(`${name}: missing lang`);
+  if (!/<html lang="(en|ar|ur)"/.test(html)) fail(`${name}: missing lang`);
   if (!/name="viewport"/.test(html)) fail(`${name}: missing viewport`);
   if (!/property="og:title"/.test(html) || !/property="og:image"/.test(html) || !/name="twitter:card"/.test(html)) fail(`${name}: missing Open Graph / Twitter tags`);
   const h1 = (html.match(/<h1[ >]/g) || []).length;
