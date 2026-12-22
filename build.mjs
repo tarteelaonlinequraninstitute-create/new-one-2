@@ -399,6 +399,9 @@ ${finalCta(site.default_wa_message)}`;
     path: '/online-quran-classes/', body: hubBody, crumbs: [['Online Quran Classes by Country', '/online-quran-classes/']],
   }), { pri: 0.8 });
 
+  const COUNTRY_GUIDE = { kuwait: 'online-quran-classes-for-kids-in-kuwait', oman: 'online-quran-classes-for-families-in-oman', 'united-arab-emirates': 'online-quran-classes-for-families-in-uae', 'saudi-arabia': 'online-quran-classes-for-families-in-saudi-arabia', 'united-kingdom': 'online-quran-classes-for-families-in-uk-and-usa', 'united-states': 'online-quran-classes-for-families-in-uk-and-usa' };
+  const guidePosts = loadPosts();
+  const postBySlug = (sl) => guidePosts.find((x) => x.slug === sl);
   for (const k of countries) {
     const p = `/online-quran-classes/${k.slug}/`;
     const msg = waMsgCountry(k.name);
@@ -412,7 +415,7 @@ ${finalCta(site.default_wa_message)}`;
 <h2>Class timings and time zone</h2><p>${esc(k.timezone)}</p><ul>${k.timings.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
 <h2>Courses popular with families in ${esc(k.name)}</h2><div class="grid g2">${k.courses.map((s) => byCourse[s]).filter(Boolean).map(courseCard).join('')}</div>
 <h2>Fees</h2><p>${esc(k.fee)} <a href="/pricing/">See Pricing &amp; Packages</a>.</p>
-<h2>Frequently asked questions: Quran classes in ${esc(k.name)}</h2>${faqItems(k.faq)}
+${COUNTRY_GUIDE[k.slug] && postBySlug(COUNTRY_GUIDE[k.slug]) ? `<h2>Read our guide for families in ${esc(k.name)}</h2><p><a href="/blog/${COUNTRY_GUIDE[k.slug]}/">${esc(postBySlug(COUNTRY_GUIDE[k.slug]).title)}</a>: ${esc(postBySlug(COUNTRY_GUIDE[k.slug]).summary)}</p>` : ''}<h2>Frequently asked questions: Quran classes in ${esc(k.name)}</h2>${faqItems(k.faq)}
 <h2>Classes in other countries</h2><p>${others.map((x) => `<a href="/online-quran-classes/${x.slug}/">${esc(x.name)}</a>`).join(' &middot; ')}</p>
 </div>
 <aside class="side"><div class="card"><h3>Start from ${esc(k.name)}</h3><p>Share the student's age, level and your preferred time. We reply on WhatsApp.</p><a class="btn btn-wa" href="${waLink(msg)}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-o" href="/enroll/?country=${encodeURIComponent(k.name)}">Enrollment form</a></div>
