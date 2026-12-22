@@ -148,7 +148,7 @@ function footer() {
 <p><a class="btn btn-wa btn-sm" href="${waLink()}" rel="noopener" target="_blank">WhatsApp ${esc(site.whatsapp_display)}</a></p></div>
 <div><h2>Courses</h2><ul>${courses.map((c) => `<li><a href="/courses/${c.slug}/">${esc(c.nav)}</a></li>`).join('')}</ul></div>
 <div><h2>Online Quran classes in</h2><ul>${countries.map((c) => `<li><a href="/online-quran-classes/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul></div>
-<div><h2>Institute</h2><ul><li><a href="/about/">About Us</a></li><li><a href="/how-it-works/">How It Works</a></li><li><a href="/compare/">Compare Options</a></li><li><a href="/glossary/">Quran Glossary</a></li><li><a href="/safeguarding/">Child Safety</a></li><li><a href="/editorial-policy/">Editorial Policy</a></li><li><a href="/pricing/">Pricing &amp; Packages</a></li><li><a href="/blog/">Blog</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/enroll/">Enroll Now</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>${email}</ul></div>
+<div><h2>Institute</h2><ul><li><a href="/ar/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/ur/" hreflang="ur" lang="ur">اردو</a></li><li><a href="/about/">About Us</a></li><li><a href="/how-it-works/">How It Works</a></li><li><a href="/compare/">Compare Options</a></li><li><a href="/glossary/">Quran Glossary</a></li><li><a href="/safeguarding/">Child Safety</a></li><li><a href="/editorial-policy/">Editorial Policy</a></li><li><a href="/pricing/">Pricing &amp; Packages</a></li><li><a href="/blog/">Blog</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/enroll/">Enroll Now</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>${email}</ul></div>
 </div>
 ${Object.entries(site.social || {}).filter(([, v]) => v).length ? `<p class="follow"><strong>Follow us:</strong> ${Object.entries(site.social).filter(([, v]) => v).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="me noopener">${esc(({ facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', reddit: 'Reddit', quora: 'Quora', whatsapp: 'WhatsApp', youtube: 'YouTube' })[k] || k)}</a>`).join(' &middot; ')}</p>` : ''}
 <p class="app-row"><button class="btn btn-o btn-sm" type="button" id="install-app" hidden>Install our app</button><span class="ios-tip" id="ios-tip" hidden>To install on iPhone: tap Share, then &ldquo;Add to Home Screen&rdquo;.</span></p>
@@ -184,6 +184,7 @@ const orgNode = () => {
 };
 
 const LOC = readJSON('localized.json');
+const OG_LOCALE = { en: 'en_US', ar: 'ar_AR', ur: 'ur_PK' };
 const LOC_PATHS = ['/', ...Object.values(LOC).map((l) => l.path)];
 const hreflangTags = (p, url) => LOC_PATHS.includes(p)
   ? [['en', '/'], ...Object.values(LOC).map((l) => [l.code, l.path]), ['x-default', '/']].map(([c, h]) => `<link rel="alternate" hreflang="${c}" href="${abs(h)}">`).join('')
@@ -216,7 +217,7 @@ ${hreflangTags(p, url)}
 <meta name="author" content="${esc(site.name)}"><meta name="format-detection" content="telephone=no">
 <meta name="robots" content="${noindex === 'strict' ? 'noindex,nofollow,noarchive,nosnippet,noimageindex' : noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
 <meta name="theme-color" content="#0b6b4d">
-<meta property="og:type" content="${ogType}"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(site.name)}">
+<meta property="og:type" content="${ogType}"><meta property="og:locale" content="${OG_LOCALE[lang] || 'en_US'}">${LOC_PATHS.includes(p) ? Object.entries(OG_LOCALE).filter(([c]) => c !== lang).map(([, v]) => `<meta property="og:locale:alternate" content="${v}">`).join('') : ''}<meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(site.name)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(site.name)}">
 ${extraMeta}${verify}
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -595,7 +596,7 @@ ${finalCta(site.default_wa_message)}`;
     const catIntro = (c) => `${list.length} practical, parent-friendly guides on ${c.toLowerCase()} for learning the Quran online with a one-to-one teacher.`;
     const p = `/blog/category/${slugify(cat)}/`, list = posts.filter((x) => x.category === cat);
     const b = `${crumbsHtml([['Blog', '/blog/'], [cat]])}<section class="page-h"><div class="wrap"><h1>${esc(cat)}</h1><p class="lead">${esc(catIntro(cat))}</p></div></section><section class="alt"><div class="wrap"><h2 class="sr">Articles</h2><div class="grid g3">${list.map(postCard).join('')}</div><p class="center"><a href="/blog/">&larr; All articles</a> &middot; <a href="/courses/">Our courses</a> &middot; <a href="/pricing/">Fees</a> &middot; <a href="/enroll/">Enrol</a> &middot; <a href="/online-quran-classes/">Countries</a></p></div></section>`;
-    emit(p, layout({ title: `${cat} Articles | Tarteela Blog`, desc: `Read Tarteela's guides on ${cat.toLowerCase()}: practical, parent-friendly advice about learning the Quran online.`, path: p, body: b, crumbs: [['Blog', '/blog/'], [cat, p]], type: 'CollectionPage' }), { pri: 0.5 });
+    emit(p, layout({ title: `${cat} Articles | Tarteela Blog`, desc: `Read Tarteela's guides on ${cat.toLowerCase()}: practical, parent-friendly advice about learning the Quran online.`, path: p, body: b, crumbs: [['Blog', '/blog/'], [cat, p]], type: 'CollectionPage', noindex: list.length < 3 }), { pri: 0.5, noSitemap: list.length < 3 });
   }
 
   const titleBySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
